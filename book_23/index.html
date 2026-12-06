@@ -91,13 +91,19 @@
                     <p class="text-xs text-slate-400">Guía de Repaso Intensiva, Vocabulario A Fondo & Simulador de Examen</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2.5">
-                <button onclick="openContinuousListeningModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3.5 py-2 rounded-lg flex items-center gap-2 shadow-md shadow-blue-900/50 transition-all active:scale-95">
-                    <i class="fa-solid fa-headphones"></i> Audio Continuo (1-25)
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <div class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 flex items-center gap-2 text-xs shadow-inner" title="Tu nivel, experiencia y racha actual">
+                    <span id="hdr-rank-badge" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-black px-1.5 py-0.5 rounded uppercase">Cadet</span>
+                    <span class="font-extrabold text-white"><i class="fa-solid fa-bolt text-amber-400 mr-0.5"></i><span id="hdr-xp-val">0</span> XP</span>
+                    <span class="text-slate-600">|</span>
+                    <span class="font-extrabold text-orange-400"><i class="fa-solid fa-fire mr-0.5"></i><span id="hdr-streak-val">0</span></span>
+                </div>
+                <button onclick="openRescueModal()" id="btn-hdr-rescue" class="bg-rose-600/90 hover:bg-rose-500 text-white font-bold text-xs px-3 py-2 rounded-lg flex items-center gap-1.5 shadow-md transition-all active:scale-95" title="Repasa solo las preguntas que fallaste">
+                    <i class="fa-solid fa-kit-medical"></i> Rescate (<span id="hdr-rescue-count">0</span>)
                 </button>
-                <span class="bg-slate-900 text-slate-300 text-xs px-3 py-1.5 rounded-lg border border-slate-800 flex items-center gap-1.5 shadow-inner">
-                    <i class="fa-solid fa-fire text-amber-500 animate-pulse"></i> ¡Objetivo Examen Miércoles!
-                </span>
+                <button onclick="openContinuousListeningModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3 py-2 rounded-lg flex items-center gap-1.5 shadow-md shadow-blue-900/50 transition-all active:scale-95">
+                    <i class="fa-solid fa-headphones"></i> Audio (1-25)
+                </button>
             </div>
         </div>
     </header>
@@ -125,9 +131,19 @@
                     class="tab-btn px-3.5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 flex items-center gap-2 transition-all">
                     <i class="fa-solid fa-list-check text-base"></i> Mini-Tests Temáticos
                 </button>
+                <button onclick="switchTab('hwee')" id="tab-hwee"
+                    class="tab-btn px-3.5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-file-pen text-base text-amber-600"></i> HW &amp; EE (Libro)
+                    <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">96</span>
+                </button>
+                <button onclick="switchTab('lab')" id="tab-lab"
+                    class="tab-btn px-3.5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-flask text-base text-purple-600"></i> Laboratorio Activo
+                    <span class="bg-purple-100 text-purple-800 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">NEW</span>
+                </button>
                 <button onclick="switchTab('simulador')" id="tab-simulador"
                     class="tab-btn px-3.5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300 flex items-center gap-2 transition-all">
-                    <i class="fa-solid fa-laptop-code text-base text-indigo-600"></i> Simulador de Examen (50Q)
+                    <i class="fa-solid fa-laptop-code text-base text-indigo-600"></i> Simulador (50Q)
                 </button>
             </nav>
         </div>
@@ -153,8 +169,14 @@
                         <button onclick="switchTab('vocabulario')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-blue-900/50 transition-all flex items-center gap-2">
                             <i class="fa-solid fa-brain"></i> Estudiar Vocabulario con Mnemotecnias
                         </button>
+                        <button onclick="switchTab('hwee')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-file-pen"></i> Practicar HW &amp; EE Oficiales
+                        </button>
+                        <button onclick="switchTab('lab')" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-flask"></i> Laboratorio Activo (Mapa · Dictado · Secuencias)
+                        </button>
                         <button onclick="switchTab('simulador')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold text-sm px-5 py-2.5 rounded-xl border border-slate-700 transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-play"></i> Iniciar Simulador Quiz C (Con Mapa)
+                            <i class="fa-solid fa-play"></i> Simulador Quiz C (Con Mapa)
                         </button>
                     </div>
                 </div>
@@ -206,10 +228,39 @@
                         <i class="fa-solid fa-cubes text-purple-600 text-base"></i>
                     </div>
                     <div class="flex items-baseline gap-2">
-                        <span class="text-3xl font-black text-slate-900">190+</span>
+                        <span class="text-3xl font-black text-slate-900">325+</span>
                         <span class="text-xs text-slate-500 font-semibold">Preguntas de Test</span>
                     </div>
-                    <p class="text-xs text-slate-500">Quiz C (50) + Quiz B (50) + Quiz A (50) + 4 Mini-Tests (40).</p>
+                    <p class="text-xs text-slate-500">Quizzes A/B/C (150) + HW &amp; EE (96) + Lab Activo (43) + Mini-Tests (40).</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Banco Inteligente de Errores + Gamificación -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="bg-gradient-to-br from-rose-50 via-white to-orange-50 border border-rose-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="space-y-1">
+                        <span class="bg-rose-100 text-rose-700 text-[10px] font-black uppercase px-2 py-0.5 rounded-md">Repaso Inteligente</span>
+                        <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-kit-medical text-rose-600"></i> Banco de Errores (Test de Rescate)
+                        </h3>
+                        <p id="dash-rescue-desc" class="text-xs text-slate-600">Cada pregunta que falles en Quizzes, EE o Mini-Tests se guarda aquí automáticamente para que la domines hasta dejar tu banco en 0.</p>
+                    </div>
+                    <button onclick="openRescueModal()" class="shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-2">
+                        <i class="fa-solid fa-heart-pulse"></i> Rescatar (<span id="dash-rescue-count">0</span>)
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-br from-indigo-50 via-white to-purple-50 border border-indigo-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="space-y-1">
+                        <span class="bg-indigo-100 text-indigo-700 text-[10px] font-black uppercase px-2 py-0.5 rounded-md">Progreso &amp; Rango ALC</span>
+                        <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-medal text-amber-500"></i> Rango Actual: <span id="dash-rank-label" class="text-indigo-700">Cadet</span>
+                        </h3>
+                        <p class="text-xs text-slate-600">Acumulas <b><span id="dash-xp-label">0</span> XP</b> &bull; Mejor racha: <b><span id="dash-best-streak">0</span> aciertos seguidos</b>. ¡Sube hasta <i>ALC Master (1000 XP)</i>!</p>
+                    </div>
+                    <button onclick="switchTab('lab')" class="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> Ir al Laboratorio
+                    </button>
                 </div>
             </div>
 
@@ -518,6 +569,75 @@
             </div>
         </section>
 
+
+        <!-- ────────────────────────────────────────────────────────── -->
+        <!-- TAB 6: HOMEWORK (HW) & EVALUATION EXERCISES (EE) OFICIALES -->
+        <!-- ────────────────────────────────────────────────────────── -->
+        <section id="pane-hwee" class="tab-pane hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                    <div>
+                        <span class="bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px] uppercase px-2.5 py-1 rounded-md">Extraído Directo de tu Book 23 (Págs. 231–296)</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-1">📝 Homework (HW) &amp; Evaluation Exercises (EE)</h2>
+                        <p class="text-slate-500 text-xs sm:text-sm">Los <b>HW</b> te entrenan en producción activa (escribir/completar con banco de palabras); los <b>EE</b> son el pre-examen oficial de cada lección.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setHweeMode('hw')" id="btn-hwee-mode-hw" class="px-4 py-2 rounded-xl text-xs font-black bg-amber-500 text-slate-950 shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i> Homework (HW · Producción)
+                        </button>
+                        <button onclick="setHweeMode('ee')" id="btn-hwee-mode-ee" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-clipboard-check"></i> Evaluation Exercise (EE · Pre-Examen)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+                    <button onclick="selectHweeLesson('1')" id="btn-hwee-l1" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition-all">Lección 1: Atmósfera &amp; Participios</button>
+                    <button onclick="selectHweeLesson('2')" id="btn-hwee-l2" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Lección 2: Primeros Auxilios</button>
+                    <button onclick="selectHweeLesson('3')" id="btn-hwee-l3" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Lección 3: Direcciones &amp; -ward/-ern</button>
+                    <button onclick="selectHweeLesson('4')" id="btn-hwee-l4" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Lección 4: Puntería &amp; Expectativas</button>
+                </div>
+            </div>
+
+            <div id="hwee-content-container" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <!-- Injected dynamically -->
+            </div>
+        </section>
+
+        <!-- ────────────────────────────────────────────────────────── -->
+        <!-- TAB 7: LABORATORIO ACTIVO (MAPA, SECUENCIAS, PRODUCCIÓN, DICTADO) -->
+        <!-- ────────────────────────────────────────────────────────── -->
+        <section id="pane-lab" class="tab-pane hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <span class="bg-purple-100 text-purple-800 border border-purple-200 font-bold text-[10px] uppercase px-2.5 py-1 rounded-md">Entrenamiento de Alto Impacto (+XP por Acierto)</span>
+                        <h2 class="text-2xl font-black text-slate-900 mt-1">🧪 Laboratorio Activo de Inglés</h2>
+                        <p class="text-slate-500 text-xs sm:text-sm">Deja de adivinar por descarte: domina el mapa oficial, ordena secuencias, escribe transformaciones gramaticales y entrena tu oído con dictados reales.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
+                    <button onclick="setLabTool('map')" id="btn-lab-map" class="p-3 rounded-xl text-xs font-black bg-purple-600 text-white shadow-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-map-location-dot"></i> Mapa Oficial (10)
+                    </button>
+                    <button onclick="setLabTool('sequence')" id="btn-lab-sequence" class="p-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-down-1-9"></i> Secuencias (5)
+                    </button>
+                    <button onclick="setLabTool('transform')" id="btn-lab-transform" class="p-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-keyboard"></i> Producción (16)
+                    </button>
+                    <button onclick="setLabTool('dictation')" id="btn-lab-dictation" class="p-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-ear-listen"></i> Dictado Real (12)
+                    </button>
+                </div>
+            </div>
+
+            <div id="lab-content-container" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <!-- Injected dynamically -->
+            </div>
+        </section>
+
     </main>
 
     <!-- FOOTER -->
@@ -691,6 +811,38 @@
                 </div>
             </div>
         </div>
+    </div>
+
+
+    <!-- ────────────────────────────────────────────────────────── -->
+    <!-- MODAL: BANCO INTELIGENTE DE ERRORES (TEST DE RESCATE) -->
+    <!-- ────────────────────────────────────────────────────────── -->
+    <div id="modal-rescue" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto animate-fadeIn">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-slate-900 text-base">Test de Rescate — Solo tus Errores</h3>
+                        <p class="text-[11px] text-slate-500">Responde bien una pregunta para eliminarla del banco y ganar +25 XP</p>
+                    </div>
+                </div>
+                <button onclick="closeRescueModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="rescue-modal-body" class="space-y-4">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- XP TOAST -->
+    <div id="xp-toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-950 text-white border border-amber-500/50 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-black flex items-center gap-2 animate-fadeIn">
+        <i class="fa-solid fa-bolt text-amber-400"></i>
+        <span id="xp-toast-text">+10 XP</span>
     </div>
 
     <!-- MAIN JAVASCRIPT LOGIC -->
@@ -1295,7 +1447,24 @@
         }
 
         function selectMiniTestChoice(qIdx, cIdx) {
+            const already = (miniTestAnswers[qIdx] !== undefined);
             miniTestAnswers[qIdx] = cIdx;
+            const q = activeMiniTest && activeMiniTest.questions[qIdx];
+            if (q && !already) {
+                if (cIdx === q.correct) {
+                    awardXP(10, 'Acierto en Mini-Test');
+                } else {
+                    resetStreak();
+                    recordMistake({
+                        key: `${activeMiniTest.id}_q${qIdx}`,
+                        source: `${activeMiniTest.title} #${qIdx + 1}`,
+                        prompt: q.q,
+                        choices: q.choices,
+                        correct: q.correct,
+                        exp: q.exp
+                    });
+                }
+            }
             renderActiveMiniTest();
         }
 
@@ -1460,7 +1629,27 @@
         }
 
         function selectQuizChoice(qIdx, cIdx) {
+            const alreadyAnswered = (quizAnswers[qIdx] !== undefined);
             quizAnswers[qIdx] = cIdx;
+            const quiz = book23Quizzes[currentQuizKey];
+            const q = quiz && quiz.questions[qIdx];
+            if (q && !alreadyAnswered) {
+                if (cIdx === q.correct) {
+                    awardXP(15, 'Acierto en Simulador');
+                } else {
+                    resetStreak();
+                    recordMistake({
+                        key: `${currentQuizKey}_q${q.id}`,
+                        source: `${quiz.title} #${q.id}`,
+                        prompt: q.transcript ? `<span class='italic text-slate-500 block mb-1'>🎧 "${q.transcript}"</span>${q.prompt}` : q.prompt,
+                        choices: q.choices,
+                        correct: q.correct,
+                        exp: q.exp,
+                        audio: q.audio || null,
+                        image: q.image || null
+                    });
+                }
+            }
             updateQuizAnsweredCounter();
             renderQuizQuestions();
         }
@@ -1891,6 +2080,646 @@
                 box.classList.remove('hidden');
             }
         }
+
+        // ══════════════════════════════════════════════════════════
+        // POWER UPGRADE: HW & EE + ACTIVE LAB + GAMIFICATION + RESCUE BANK
+        // ══════════════════════════════════════════════════════════
+        const hwOfficialData = {"1": {"title": "HW Lección 1: Atmósfera, Materia & Participios (HW-1 a HW-4)", "desc": "Completa las oraciones oficiales del Homework 1 escribiendo o tocando la palabra del banco.", "wordBank": ["space", "carbon dioxide", "tiny", "states", "lung", "inhale", "compressed", "vacuum", "consists of", "surrounded", "eating", "tied"], "items": [{"s": "We have room for six passengers in our car. We have enough _______ for six people.", "ans": ["space"], "hint": "Sinónimo de 'room' (espacio disponible).", "exp": "<b>space</b> = espacio físico disponible (HW-1 #1)."}, {"s": "We breathe in oxygen. We breathe out _______.", "ans": ["carbon dioxide"], "hint": "Gas CO2 que exhalamos (2 palabras).", "exp": "<b>carbon dioxide</b> = dióxido de carbono (HW-1 #2)."}, {"s": "That book is very small. It's _______.", "ans": ["tiny"], "hint": "Adjetivo que significa 'very small'.", "exp": "<b>tiny</b> = diminuto / muy pequeño (HW-1 #3)."}, {"s": "Matter exists in three _______, or forms: solid, liquid, and gas.", "ans": ["states"], "hint": "Plural de 'state' (condición/estado).", "exp": "<b>states</b> = estados de la materia (HW-1 #4)."}, {"s": "A _______ is a part of the body used for breathing.", "ans": ["lung"], "hint": "Órgano respiratorio en el pecho.", "exp": "<b>lung</b> = pulmón (HW-1 #5)."}, {"s": "We _______ air when we breathe in.", "ans": ["inhale"], "hint": "Opuesto a 'exhale'.", "exp": "<b>inhale</b> = inhalar / aspirar aire (HW-1 #6)."}, {"s": "Air under pressure is _______ air.", "ans": ["compressed"], "hint": "Participio pasado de 'compress'.", "exp": "<b>compressed</b> = comprimido (HW-1 #7)."}, {"s": "A _______ is a space which is completely empty of air.", "ans": ["vacuum"], "hint": "Empieza con 'v', doble 'u'.", "exp": "<b>vacuum</b> = vacío (HW-2 #13)."}, {"s": "A water molecule _______ two hydrogen atoms and one oxygen atom.", "ans": ["consists of"], "hint": "2 palabras; sinónimo de 'is composed of'.", "exp": "<b>consists of</b> = consta de / está compuesto de (HW-2 #12)."}, {"s": "The police _______ the house and demanded that the killer come out.", "ans": ["surrounded"], "hint": "Pasado de 'surround' (rodear).", "exp": "<b>surrounded</b> = rodearon (HW-2 #14)."}, {"s": "When the drill sergeant catches the privates _______ food in the barracks, he makes them do pushups.", "ans": ["eating"], "hint": "catch + object + V-ing (verbo 'eat').", "exp": "<b>eating</b>: <i>catch + objeto + Present Participle (-ing)</i> (HW-3 C #1)."}, {"s": "We left the boat _______ to the dock.", "ans": ["tied"], "hint": "leave + object + Past Participle (verbo 'tie').", "exp": "<b>tied</b>: <i>leave + objeto + Past Participle (-ed)</i> (HW-3 C #3)."}]}, "2": {"title": "HW Lección 2: Primeros Auxilios & Secuencias (HW-11 a HW-14)", "desc": "Ejercicios oficiales del Homework 2 (HW-11): completa con el término médico o de procedimiento exacto.", "wordBank": ["continuous", "wounded", "carried on", "sequence", "expose", "firm", "steady", "victim", "conscious", "procedure", "arteries", "apply"], "items": [{"s": "The _______ sound of the alarm woke everyone up.", "ans": ["continuous"], "hint": "Constante, sin parar.", "exp": "<b>continuous</b> = continuo / ininterrumpido (HW-11 #1)."}, {"s": "The soldier was _______ in the leg during the patrol.", "ans": ["wounded"], "hint": "Participio pasado de 'wound' (herir).", "exp": "<b>wounded</b> = herido (HW-11 #2)."}, {"s": "My brother _______ the business after our father died.", "ans": ["carried on"], "hint": "Phrasal verb en pasado que significa 'continuó'.", "exp": "<b>carried on</b> = continuó / siguió adelante con (HW-11 #3)."}, {"s": "Follow the steps in the correct _______.", "ans": ["sequence"], "hint": "Orden lógico paso a paso.", "exp": "<b>sequence</b> = secuencia (HW-11 #4)."}, {"s": "Don't _______ the baby to the cold wind.", "ans": ["expose"], "hint": "Dejar desprotegido frente al clima.", "exp": "<b>expose</b> = exponer (HW-11 #5)."}, {"s": "The table doesn't move; it's _______.", "ans": ["firm"], "hint": "Firme, sólido, no se mueve.", "exp": "<b>firm</b> = firme / sólido (HW-11 #6)."}, {"s": "His pulse rate didn't vary. It was _______.", "ans": ["steady"], "hint": "Estable, constante, sin variaciones.", "exp": "<b>steady</b> = estable / regular (HW-11 #7)."}, {"s": "I have never been a _______ in an accident.", "ans": ["victim"], "hint": "Persona que sufre daño en un accidente.", "exp": "<b>victim</b> = víctima (HW-11 #8)."}, {"s": "Alex was _______ that someone was following him.", "ans": ["conscious", "aware"], "hint": "Consciente / enterado.", "exp": "<b>conscious</b> (o <i>aware</i>) = consciente de lo que ocurre (HW-11 #9)."}, {"s": "The _______ for changing a tire isn't difficult.", "ans": ["procedure"], "hint": "Método o protocolo paso a paso.", "exp": "<b>procedure</b> = procedimiento (HW-11 #10)."}, {"s": "The veins and _______ in his legs carry blood throughout the body.", "ans": ["arteries"], "hint": "Plural de 'artery'.", "exp": "<b>arteries</b> = arterias (HW-11 #11)."}, {"s": "The doctor said to _______ this medicine directly to the wound.", "ans": ["apply"], "hint": "Poner / extender sobre una herida.", "exp": "<b>apply</b> = aplicar (HW-11 #12)."}]}, "3": {"title": "HW Lección 3: Correspondencia, Rutas & Direcciones (HW-25 a HW-26)", "desc": "Historia oficial del Homework 3 (HW-25) + ejercicios de correspondencia y tráfico.", "wordBank": ["intersected", "route", "destination", "by means of", "opposite", "running short of", "meanwhile", "arrow", "endorse", "go over", "previous", "direct"], "items": [{"s": "The highway _______ a narrow farm road.", "ans": ["intersected"], "hint": "Pasado de 'intersect' (cruzarse).", "exp": "<b>intersected</b> = se cruzó con (HW-25 B #1)."}, {"s": "The farm road was the prettiest _______ on the map.", "ans": ["route"], "hint": "Camino o recorrido en un mapa.", "exp": "<b>route</b> = ruta (HW-25 B #2)."}, {"s": "It led directly to our final _______.", "ans": ["destination"], "hint": "Lugar al que íbamos.", "exp": "<b>destination</b> = destino (HW-25 B #3)."}, {"s": "We were traveling _______ a cross-country bus.", "ans": ["by means of"], "hint": "3 palabras: 'por medio de / usando'.", "exp": "<b>by means of</b> = por medio de (HW-25 B #4)."}, {"s": "We stopped at a small store that was _______ a post office.", "ans": ["opposite"], "hint": "Enfrente de / cruzando la calle.", "exp": "<b>opposite</b> = enfrente de (HW-25 B #5)."}, {"s": "My friend was _______ stamps, so he decided to buy some.", "ans": ["running short of", "running short"], "hint": "Quedándose corto de / casi sin.", "exp": "<b>running short of</b> = quedándose sin suficientes (HW-25 B #6)."}, {"s": "_______, I went inside the store to look around.", "ans": ["meanwhile", "in the meantime"], "hint": "Mientras tanto (1 palabra).", "exp": "<b>Meanwhile</b> = mientras tanto (HW-25 B #7)."}, {"s": "There was a sign with an _______ that pointed the way to the restrooms.", "ans": ["arrow"], "hint": "Símbolo de dirección en señales.", "exp": "<b>arrow</b> = flecha (HW-25 B #8)."}, {"s": "You must _______ the check before you deposit it.", "ans": ["endorse"], "hint": "Firmar al dorso de un cheque.", "exp": "<b>endorse</b> = endosar (HW-26 C #1)."}, {"s": "_______ the test carefully before you hand it in.", "ans": ["go over"], "hint": "Phrasal verb que significa 'repasar / revisar'.", "exp": "<b>Go over</b> = revisar / repasar (HW-26 C #2)."}, {"s": "I didn't talk to Sam last week; I talked to him the _______ week.", "ans": ["previous"], "hint": "Anterior / previo.", "exp": "<b>previous</b> = anterior (HW-26 C #3)."}, {"s": "Policemen _______ traffic in the busiest areas downtown.", "ans": ["direct"], "hint": "Dirigir / guiar el tráfico.", "exp": "<b>direct</b> = dirigir (HW-26 C #5)."}]}, "4": {"title": "HW Lección 4: Puntería, Infantería & Progreso (HW-39 a HW-40)", "desc": "Ejercicios oficiales del Homework 4 (HW-39 y HW-40): vocabulario militar y expectativas.", "wordBank": ["advancing", "artillery", "depress", "given out", "gave up", "progress", "accurate", "immediate", "level", "effort", "infantry", "target"], "items": [{"s": "The enemy is coming closer. They are _______.", "ans": ["advancing"], "hint": "Gerundio de 'advance' (avanzar).", "exp": "<b>advancing</b> = avanzando (HW-39 #1)."}, {"s": "The _______ destroyed the entire building under the heavy attack.", "ans": ["artillery"], "hint": "Rama del ejército con cañones pesados.", "exp": "<b>artillery</b> = artillería (HW-39 #2)."}, {"s": "The key was stuck; Jack couldn't _______ it.", "ans": ["depress"], "hint": "Presionar hacia abajo (un botón/tecla/pedal).", "exp": "<b>depress</b> = oprimir / presionar hacia abajo (HW-39 #3)."}, {"s": "The new uniforms were _______ to the men a week before graduation.", "ans": ["given out"], "hint": "Participio de 'give out' (repartidos).", "exp": "<b>given out</b> = repartidos / distribuidos (HW-39 #4)."}, {"s": "When they saw that the enemy forces were winning, the troops _______.", "ans": ["gave up"], "hint": "Pasado de 'give up' (se rindieron).", "exp": "<b>gave up</b> = se rindieron (HW-39 #5)."}, {"s": "The intermediate phase was so difficult that John couldn't _______.", "ans": ["progress"], "hint": "Verbo: avanzar / progresar.", "exp": "<b>progress</b> = progresar (HW-39 #6)."}, {"s": "Peter is very exact in his work. His reports are always _______.", "ans": ["accurate"], "hint": "Exacto, preciso.", "exp": "<b>accurate</b> = preciso / exacto (HW-39 #7)."}, {"s": "Do something now! This man is critically injured. He needs _______ care.", "ans": ["immediate"], "hint": "Sin demora, instantáneo.", "exp": "<b>immediate</b> = inmediato (HW-39 #8)."}, {"s": "The legs of the table are not even. The table top is not _______.", "ans": ["level"], "hint": "Horizontal, parejo, nivelado.", "exp": "<b>level</b> = nivelado / horizontal (HW-39 #9)."}, {"s": "You just don't try hard enough. It takes _______ to succeed.", "ans": ["effort"], "hint": "Esfuerzo.", "exp": "<b>effort</b> = esfuerzo (HW-39 #10)."}, {"s": "He's a foot soldier who doesn't handle large cannons. He's in the _______.", "ans": ["infantry"], "hint": "Soldados a pie.", "exp": "<b>infantry</b> = infantería (HW-40 #15)."}, {"s": "The men are expert marksmen. They all hit the _______.", "ans": ["target"], "hint": "El blanco al que se apunta.", "exp": "<b>target</b> = blanco / objetivo (HW-40 #16)."}]}};
+        const eeOfficialData = {"1": {"title": "Evaluation Exercise — Lección 1 (EE-4 & EE-5)", "desc": "12 preguntas oficiales del Evaluation Exercise de la Lección 1 de tu libro.", "questions": [{"q": "The instructor kept the students _______ for their grades for a long time.", "choices": ["waited", "waiting", "wait"], "correct": 1, "exp": "<b>EE-4 #1:</b> <i>keep + objeto + V-ing</i> -> <b>waiting</b>."}, {"q": "_______ air is air forced into a small container.", "choices": ["Compressed", "Compressing", "Compress"], "correct": 0, "exp": "<b>EE-4 #2:</b> Participio pasado como adjetivo pasivo -> <b>Compressed</b> air."}, {"q": "A(n) _______ is a device used for measuring atmospheric pressure.", "choices": ["thermometer", "atmosphere", "barometer"], "correct": 2, "exp": "<b>EE-4 #3:</b> El instrumento que mide la presión atmosférica es el <b>barometer</b>."}, {"q": "_______ is water composed of?", "choices": ["Who", "What", "Which"], "correct": 1, "exp": "<b>EE-4 #4:</b> Pregunta general sobre composición -> <b>What</b>."}, {"q": "Water is composed of _______ and oxygen.", "choices": ["hydrogen", "carbon dioxide", "nitrogen"], "correct": 0, "exp": "<b>EE-4 #5:</b> H2O = <b>hydrogen</b> + oxygen."}, {"q": "We _______ carbon dioxide from our lungs.", "choices": ["expand", "exhale", "inhale"], "correct": 1, "exp": "<b>EE-4 #6:</b> Botamos CO2 hacia afuera -> <b>exhale</b>."}, {"q": "Japan is called 'The Land of the _______ Sun.'", "choices": ["Rise", "Rose", "Rising"], "correct": 2, "exp": "<b>EE-4 #7:</b> Present Participle activo -> <b>Rising</b> Sun (Sol Naciente)."}, {"q": "The sergeant caught the private _______ on watch.", "choices": ["sleeping", "slept", "sleep"], "correct": 0, "exp": "<b>EE-4 #8:</b> <i>catch + objeto + V-ing</i> -> <b>sleeping</b>."}, {"q": "They found a package _______ on the table.", "choices": ["wrap", "wrapped", "wrapping"], "correct": 1, "exp": "<b>EE-5 #9:</b> Estado pasivo del paquete -> <b>wrapped</b> (envuelto)."}, {"q": "She left some soup _______ on the stove.", "choices": ["boil", "boiled", "boiling"], "correct": 2, "exp": "<b>EE-5 #11:</b> Acción activa en progreso en la estufa -> <b>boiling</b>."}, {"q": "When water _______ from the seas, clouds are formed.", "choices": ["evaporates", "melts", "occupies"], "correct": 0, "exp": "<b>EE-5 #16:</b> El agua se convierte en vapor -> <b>evaporates</b>."}, {"q": "The atmosphere _______ pressure on every living thing.", "choices": ["expands", "exhales", "exerts"], "correct": 2, "exp": "<b>EE-5 #17:</b> Colocación fija: <b>exerts</b> pressure."}]}, "2": {"title": "Evaluation Exercise — Lección 2 (EE-8 a EE-10)", "desc": "12 preguntas oficiales del Evaluation Exercise de la Lección 2 de tu libro.", "questions": [{"q": "Heat the food _______ you serve it.", "choices": ["after", "now that", "before"], "correct": 2, "exp": "<b>EE-8 C #1:</b> Primero calientas la comida, luego la sirves -> <b>before</b>."}, {"q": "He was finishing his homework when the sergeant _______ the room.", "choices": ["entered", "had entered", "enters"], "correct": 0, "exp": "<b>EE-8 C #2:</b> Acción interrumpida en Past Progressive + <i>when</i> + Past Simple -> <b>entered</b>."}, {"q": "Two cars _______ on the highway.", "choices": ["collide", "collided", "colliding"], "correct": 1, "exp": "<b>EE-9 #5:</b> Pasado simple narrando un choque -> <b>collided</b>."}, {"q": "The police are _______ the accident.", "choices": ["investigating", "proceeding with", "crushing"], "correct": 0, "exp": "<b>EE-9 #6:</b> La policía investiga la causa -> <b>investigating</b>."}, {"q": "The old bridge _______ during the earthquake.", "choices": ["collided", "collapsed", "elevated"], "correct": 1, "exp": "<b>EE-9 #7:</b> Derrumbarse repentinamente -> <b>collapsed</b>."}, {"q": "A(n) _______ is a tiny tube that carries blood from the body back to the heart.", "choices": ["artery", "wound", "vein"], "correct": 2, "exp": "<b>EE-9 #8:</b> Regresa sangre al corazón -> <b>vein</b> (Artery = Away)."}, {"q": "A bone in his arm is broken. He has a(n) _______.", "choices": ["fracture", "victim", "artery"], "correct": 0, "exp": "<b>EE-9 #9:</b> Hueso roto = <b>fracture</b>."}, {"q": "The wound became _______ because he didn't clean it properly.", "choices": ["applied", "infected", "exposed"], "correct": 1, "exp": "<b>EE-9 #10:</b> Herida sin limpiar -> <b>infected</b>."}, {"q": "He seems _______ tired today.", "choices": ["somewhat", "continuous", "whenever"], "correct": 0, "exp": "<b>EE-9 #14:</b> Adverbio de grado ('un poco') -> <b>somewhat</b>."}, {"q": "The election took place _______ we were in Spain.", "choices": ["during the time", "by the time", "initially"], "correct": 0, "exp": "<b>EE-10 #16:</b> Equivale a 'while' (mientras) -> <b>during the time</b>."}, {"q": "I can't go swimming because I don't have a _______ suit.", "choices": ["bathing", "bath", "bathed"], "correct": 0, "exp": "<b>EE-10 #17:</b> Gerundio de propósito -> <b>bathing</b> suit (traje de baño)."}, {"q": "_______ the instructions without making any changes.", "choices": ["Elevate", "Proceed", "Carry out"], "correct": 2, "exp": "<b>EE-10 #19:</b> Ejecutar/cumplir instrucciones en modo imperativo -> <b>Carry out</b>."}]}, "3": {"title": "Evaluation Exercise — Lección 3 (EE-13 & EE-14)", "desc": "12 preguntas oficiales del Evaluation Exercise de la Lección 3 de tu libro.", "questions": [{"q": "Tim sits _______ Joe and Mary.", "choices": ["beneath", "towards", "between"], "correct": 2, "exp": "<b>EE-13 C #1:</b> Entre dos personas -> <b>between</b>."}, {"q": "The shoes were _______ the bed.", "choices": ["beneath", "towards", "between"], "correct": 0, "exp": "<b>EE-13 C #2:</b> Debajo de la cama -> <b>beneath</b>."}, {"q": "The sergeant asked Airman Harris where _______ been.", "choices": ["he had", "had he", "he has"], "correct": 0, "exp": "<b>EE-13 C #4:</b> En pregunta indirecta NO hay inversión y el tiempo baja a pasado -> <b>he had</b>."}, {"q": "Maj. Morris asked the airman _______ been keeping up with her assignments.", "choices": ["if she has", "if she had", "if had she"], "correct": 1, "exp": "<b>EE-13 C #5:</b> Reported Present Perfect Progressive -> <b>if she had</b> been keeping up."}, {"q": "California is a _______ state.", "choices": ["westward", "west", "western"], "correct": 2, "exp": "<b>EE-13 C #6:</b> Adjetivo de ubicación antes de sustantivo ('state') -> <b>western</b> (-ern)."}, {"q": "The river flows _______ to the Atlantic Ocean.", "choices": ["eastward", "easterner", "eastern"], "correct": 0, "exp": "<b>EE-13 C #7:</b> Verbo de movimiento ('flows') -> <b>eastward</b> (-ward)."}, {"q": "Man: Do these streets _______? Woman: Yes, they cross at the bridge.", "choices": ["converge", "intersect", "direct"], "correct": 1, "exp": "<b>EE-13 C #8:</b> 'Cross' (cruzarse) = <b>intersect</b>."}, {"q": "If you go _______ Loop 410, you can get there in 15 minutes.", "choices": ["forward", "throughout", "by way of"], "correct": 2, "exp": "<b>EE-13 C #10:</b> Vía / pasando por una ruta -> <b>by way of</b>."}, {"q": "I didn't receive any _______ this week. No one wrote to me.", "choices": ["distribution", "correspondence", "destination"], "correct": 1, "exp": "<b>EE-14 #12:</b> Cartas/correos recibidos -> <b>correspondence</b>."}, {"q": "Don't forget to _______ your check, so I can cash it tomorrow.", "choices": ["fold", "direct", "endorse"], "correct": 2, "exp": "<b>EE-14 #16:</b> Firmar el cheque al dorso -> <b>endorse</b>."}, {"q": "Group A listened to tapes in the lab. _______, Group B checked their homework.", "choices": ["Meanwhile", "Means", "By means of"], "correct": 0, "exp": "<b>EE-14 #17:</b> Mientras tanto -> <b>Meanwhile</b>."}, {"q": "I need to hurry. I'm _______ time.", "choices": ["running short of", "going over", "distributing"], "correct": 0, "exp": "<b>EE-14 #19:</b> Quedándose sin tiempo -> <b>running short of</b>."}]}, "4": {"title": "Evaluation Exercise — Lección 4 (EE-15 a EE-19)", "desc": "12 preguntas oficiales del Evaluation Exercise de la Lección 4 de tu libro.", "questions": [{"q": "The supply truck arrives at 1300 on Mondays. It's 1230 now. It _______ arrive in 30 minutes.", "choices": ["should / ought to", "should have", "shouldn't"], "correct": 0, "exp": "<b>EE-15 A #1:</b> Expectativa futura (aún faltan 30 min) -> <b>should / ought to</b>."}, {"q": "Joan goes to the university every Monday evening. It's Monday evening now. Joan _______ be at home right now.", "choices": ["should", "shouldn't", "should have"], "correct": 1, "exp": "<b>EE-15 A #4:</b> Expectativa negativa presente -> <b>shouldn't</b>."}, {"q": "James's plane was scheduled to arrive at 10:30. It's now 11:00. James _______ already arrived in Phoenix.", "choices": ["should", "ought to", "should have"], "correct": 2, "exp": "<b>EE-15 A #5:</b> Expectativa pasada (ya pasó la hora + participio 'arrived') -> <b>should have</b>."}, {"q": "Before the advanced level comes the _______ level.", "choices": ["elementary", "intermediate", "advanced"], "correct": 1, "exp": "<b>EE-18 D #2:</b> Orden: elementary -> <b>intermediate</b> -> advanced."}, {"q": "The troops cannot _______ until the area is cleared.", "choices": ["depress", "interfere", "advance"], "correct": 2, "exp": "<b>EE-18 D #3:</b> Avanzar hacia adelante -> <b>advance</b>."}, {"q": "John made _______ rather quickly and moved on to the next level.", "choices": ["accuracy", "progress", "event"], "correct": 1, "exp": "<b>EE-18 D #5:</b> Colocación fija: <i>make <b>progress</b></i>."}, {"q": "After many hours of practice, John became a(n) _______ marksman.", "choices": ["skilled", "awful", "immediate"], "correct": 0, "exp": "<b>EE-18 D #7:</b> Tirador hábil/experimentado -> <b>skilled</b>."}, {"q": "_______ the button if you need service.", "choices": ["Depress", "Demonstrate", "Inspect"], "correct": 0, "exp": "<b>EE-18 D #10:</b> Presionar hacia abajo un botón -> <b>Depress</b>."}, {"q": "After Ken _______ the test papers, you may begin the test.", "choices": ["gives out", "gives up", "aims"], "correct": 0, "exp": "<b>EE-19 #12:</b> Repartir hojas de examen -> <b>gives out</b>."}, {"q": "She appeared thin after a week in the hospital. Her _______ wasn't good.", "choices": ["appearing", "appear", "appearance"], "correct": 2, "exp": "<b>EE-19 #15:</b> Sufijo <b>-ance</b> tras posesivo <i>Her</i> -> <b>appearance</b>."}, {"q": "He's 7'5\". He's _______ tall.", "choices": ["barely", "fairly", "extremely"], "correct": 2, "exp": "<b>EE-19 #18:</b> 7 pies 5 pulgadas (2.26 m) es extremadamente alto -> <b>extremely</b>."}, {"q": "David: Alex always interferes with my plans. Ted: Tell him you don't like his _______.", "choices": ["interfere", "interfered", "interference"], "correct": 2, "exp": "<b>EE-19 #20:</b> Sufijo <b>-ence</b> tras posesivo <i>his</i> -> <b>interference</b>."}]}};
+        const activeLabData = {"mapChallenges": [{"q": "Look at the official map. On what street is the <b>hospital</b> located?", "choices": ["Breezy St.", "Windy St.", "Rainy St.", "Lincoln St."], "correct": 2, "exp": "Quiz A #50: El <b>hospital</b> está sobre <b>Rainy St.</b> (al sur del parque)."}, {"q": "On what street is the <b>school</b> located?", "choices": ["Windy St.", "Stormy St.", "Breezy St.", "Madison St."], "correct": 0, "exp": "Quiz B #50: La <b>school</b> está en la esquina suroeste, sobre <b>Windy St.</b>"}, {"q": "On what street is the <b>post office</b> located?", "choices": ["Madison St.", "Copper Beach Dr.", "Stormy St.", "Lincoln St."], "correct": 3, "exp": "Quiz C #50: La <b>post office</b> está al sur, directamente sobre <b>Lincoln St.</b>"}, {"q": "In which part of the map is the <b>park</b> located?", "choices": ["southwestern", "northeastern", "northwestern", "southeastern"], "correct": 1, "exp": "Usa la brújula (N/S/E/W): el <b>park</b> está arriba a la derecha = <b>northeastern</b> part."}, {"q": "Start at the <b>school</b>. Go northward on Windy St. What building do you pass first on your left?", "choices": ["book store", "library", "hospital", "museum"], "correct": 1, "exp": "Subiendo hacia el norte por <b>Windy St.</b> desde la escuela, el primer edificio a tu izquierda es la <b>library</b>."}, {"q": "What building is located in the center of <b>Marine Circle</b>?", "choices": ["pool", "apartments", "museum", "bus stop"], "correct": 2, "exp": "En la esquina sureste, rodeado por la rotonda <b>Marine Circle</b>, está el <b>museum</b>."}, {"q": "The <b>hospital</b> is located directly _______ of the park.", "choices": ["north", "south", "west", "northwest"], "correct": 1, "exp": "El <b>hospital</b> está justo debajo (al sur = <b>south</b>) del parque."}, {"q": "Start at the <b>book store</b> and drive southeastward on <b>Madison St.</b> Where does Madison St. lead you?", "choices": ["Copper Beach Dr.", "Marine Circle", "Windy St.", "Lincoln St."], "correct": 1, "exp": "Siguiendo <b>Madison St.</b> hacia el sureste llegas directo a <b>Marine Circle</b> (donde está el museo)."}, {"q": "Which street runs along the northern edge of the map, just north of the <b>apartments</b>?", "choices": ["Lincoln St.", "Breezy St.", "Copper Beach Dr.", "Stormy St."], "correct": 2, "exp": "En la parte superior (norte) de los apartamentos corre <b>Copper Beach Dr.</b>"}, {"q": "Which street curves right through the <b>medical center buildings</b>?", "choices": ["Breezy St.", "Rainy St.", "Stormy St.", "Copper Beach Dr."], "correct": 0, "exp": "<b>Breezy St.</b> hace una curva justo en medio de los <b>medical center buildings</b>."}], "sequenceChallenges": [{"title": "Secuencia 1: Opening a Bank Account (Item 49 Oficial A/B/C)", "sentences": [{"id": 1, "text": "After you've decided these things, go to the bank and fill out some forms."}, {"id": 2, "text": "There are a few steps for opening an account at the bank."}, {"id": 3, "text": "First, decide on a bank and what kind of account you want."}, {"id": 4, "text": "Then, give the forms and your money to the bank clerk."}], "order": [2, 3, 1, 4], "exp": "Orden oficial de los 3 Quizzes (2 -> 3 -> 1 -> 4): Idea principal ('There are a few steps') -> 'First' -> 'After you've decided' -> 'Then'."}, {"title": "Secuencia 2: Giving First Aid to an Accident Victim (Lección 2)", "sentences": [{"id": 1, "text": "Finally, cover the wound with a clean bandage and wait for the ambulance."}, {"id": 2, "text": "First of all, check whether the victim is conscious and breathing."}, {"id": 3, "text": "Next, look carefully for any severe bleeding or fractures."}, {"id": 4, "text": "Following proper first aid procedures can save a person's life."}], "order": [4, 2, 3, 1], "exp": "Oración temática (4) -> 'First of all' (2) -> 'Next' (3) -> 'Finally' (1)."}, {"title": "Secuencia 3: Mailing an Official Letter (Lección 3)", "sentences": [{"id": 1, "text": "After that, write the destination address and zip code clearly on the envelope."}, {"id": 2, "text": "First, fold your letter neatly so it fits inside the envelope."}, {"id": 3, "text": "Then, place the letter inside and seal the envelope firmly."}, {"id": 4, "text": "Finally, attach the correct stamp and drop it in the mailbox."}], "order": [2, 3, 1, 4], "exp": "Conectores cronológicos claros: 'First' (2) -> 'Then' (3) -> 'After that' (1) -> 'Finally' (4)."}, {"title": "Secuencia 4: Changing a Flat Tire (Lección 2 & Quiz C #17)", "sentences": [{"id": 1, "text": "Then, use the jack to elevate the car off the ground."}, {"id": 2, "text": "Next, loosen the lug nuts slightly before raising the vehicle."}, {"id": 3, "text": "First, park on a level surface and set the parking brake."}, {"id": 4, "text": "Finally, remove the flat tire, mount the spare, and tighten the lug nuts."}], "order": [3, 2, 1, 4], "exp": "Seguridad primero: 'First' (3) -> 'Next' (2) -> 'Then' (1) -> 'Finally' (4)."}, {"title": "Secuencia 5: Marksmanship Qualification Phases (Lección 4)", "sentences": [{"id": 1, "text": "After completing the intermediate level, they advance to live target shooting."}, {"id": 2, "text": "Military marksmanship training is divided into three main phases."}, {"id": 3, "text": "First, recruits learn basic weapon safety in the elementary phase."}, {"id": 4, "text": "Finally, those who shoot with high accuracy qualify as expert marksmen."}], "order": [2, 3, 1, 4], "exp": "Introducción (2) -> 'First' / elementary (3) -> 'After completing the intermediate level' (1) -> 'Finally' / expert (4)."}], "transformChallenges": [{"tag": "Reported Speech (L3)", "prompt": "Mary: 'Have you been eating well?' ➔ She asked if I _______ well.", "ans": ["had been eating"], "hint": "have been + V-ing ➔ had been + V-ing", "exp": "Present Perfect Progressive retrocede a Past Perfect Progressive: <b>had been eating</b>."}, {"tag": "Reported Speech (L3)", "prompt": "Joel: 'Have you been sleeping well?' ➔ He asked if I _______ well.", "ans": ["had been sleeping"], "hint": "3 palabras: had + been + V-ing", "exp": "Exacto: <b>had been sleeping</b> (Quiz C #31)."}, {"tag": "Sufijo -ward vs -ern (L3)", "prompt": "They drove _______ (south) until they came to an intersection.", "ans": ["southward", "southwards"], "hint": "Después de verbo de movimiento ('drove') usa -ward.", "exp": "Con verbos de movimiento SIEMPRE <b>southward</b> (Quiz C #45)."}, {"tag": "Sufijo -ward vs -ern (L3)", "prompt": "The shopping center is located in the _______ (east) part of the city.", "ans": ["eastern"], "hint": "Antes de 'part of the city' usa -ern.", "exp": "Adjetivo de ubicación/región SIEMPRE <b>eastern</b> (Quiz C #35)."}, {"tag": "Verb + Obj + Participle (L1)", "prompt": "Will kept his gun _______ (lock) in a cabinet.", "ans": ["locked"], "hint": "Estado pasivo: participio pasado de 'lock'.", "exp": "El arma recibe la acción -> <b>locked</b> (Quiz C #32)."}, {"tag": "Verb + Obj + Participle (L1)", "prompt": "Mr. King caught the students _______ (sleep) in class.", "ans": ["sleeping"], "hint": "Acción activa en progreso: -ing.", "exp": "Los estudiantes están haciendo la acción -> <b>sleeping</b> (Quiz A #45)."}, {"tag": "Verb + Obj + Participle (L1)", "prompt": "Lucy left her car _______ (park) in the garage.", "ans": ["parked"], "hint": "Estado pasivo: -ed.", "exp": "El auto quedó estacionado -> <b>parked</b> (Quiz B #32)."}, {"tag": "Verb + Obj + Participle (L1)", "prompt": "Will found his cat _______ (hide) in the closet.", "ans": ["hiding"], "hint": "Quita la 'e' muda antes de -ing.", "exp": "El gato se estaba escondiendo -> <b>hiding</b> (Quiz C #41)."}, {"tag": "Modales de Expectativa (L4)", "prompt": "It's 10:45. The plane was supposed to land at 10:40. It _______ landed by now.", "ans": ["should have"], "hint": "Expectativa sobre el PASADO (2 palabras).", "exp": "La hora ya pasó + 'by now' + participio -> <b>should have</b> (Quiz C #26)."}, {"tag": "Modales de Expectativa (L4)", "prompt": "It's 11:55. The bus usually arrives at noon. It _______ be here soon.", "ans": ["should", "ought to"], "hint": "Expectativa presente/futura antes de verbo base 'be'.", "exp": "Aún no llega la hora -> <b>should</b> (o <i>ought to</i>) (Quiz A #36)."}, {"tag": "Sufijos -ance / -ence (L4)", "prompt": "Will wants to reduce his _______ (rely) on medication.", "ans": ["reliance"], "hint": "rely ➔ cambia 'y' por 'i' + -ance.", "exp": "Tras 'his' va el sustantivo: <b>reliance</b> (Quiz B #39)."}, {"tag": "Sufijos -ance / -ence (L4)", "prompt": "Mary has a _______ (prefer) for sweet food.", "ans": ["preference"], "hint": "prefer + -ence.", "exp": "Tras 'a' va el sustantivo: <b>preference</b> (Quiz C #42)."}, {"tag": "Sufijos -ance / -ence (L4)", "prompt": "Joel has no _______ (tolerate) for pain.", "ans": ["tolerance"], "hint": "tolerate ➔ toler- + -ance.", "exp": "Tras 'no' va el sustantivo: <b>tolerance</b> (Quiz A #32)."}, {"tag": "Sufijos -ance / -ence (L4)", "prompt": "During the storm, there was a lot of _______ (interfere) on the radio.", "ans": ["interference"], "hint": "interfere ➔ interfer- + -ence.", "exp": "Sustantivo oficial de L4: <b>interference</b> (EE-19 #20)."}, {"tag": "Imperativo (L2)", "prompt": "_______ (complete) your homework before class.", "ans": ["complete"], "hint": "Verbo base puro sin 'to', sin '-s' ni '-ing'.", "exp": "Las órdenes comienzan con el verbo base: <b>Complete</b> (Quiz C #29)."}, {"tag": "Gerundio de Propósito (L2)", "prompt": "The _______ (vend) machine is out of sodas.", "ans": ["vending"], "hint": "Gerundio (-ing) que indica propósito.", "exp": "<b>vending</b> machine = máquina expendedora (Quiz C #44)."}], "dictationChallenges": [{"audio": "audio/quiz_c_q1.mp3", "before": "Did you see the mechanic working", "after": "the truck?", "ans": ["beneath"], "hint": "Preposición L3 = 'under'", "full": "Did you see the mechanic working beneath the truck?"}, {"audio": "audio/quiz_c_q2.mp3", "before": "Is the metal", "after": "because of the heat?", "ans": ["expanding"], "hint": "Verbo L1 en -ing (= getting wider)", "full": "Is the metal expanding because of the heat?"}, {"audio": "audio/quiz_c_q3.mp3", "before": "Did the injured cyclist require immediate", "after": "?", "ans": ["first aid"], "hint": "2 palabras (L2): primeros auxilios", "full": "Did the injured cyclist require immediate first aid?"}, {"audio": "audio/quiz_c_q7.mp3", "before": "Do you know our", "after": "for this field exercise?", "ans": ["destination"], "hint": "Sustantivo L3: lugar de llegada", "full": "Do you know our destination for this field exercise?"}, {"audio": "audio/quiz_c_q13.mp3", "before": "Did the scientist remove all the air to create a", "after": "inside the glass jar?", "ans": ["vacuum"], "hint": "Sustantivo L1: vacío (doble 'u')", "full": "Did the scientist remove all the air to create a vacuum inside the glass jar?"}, {"audio": "audio/quiz_c_q16.mp3", "before": "Did the X-ray show that she has a", "after": "in her arm?", "ans": ["fracture"], "hint": "Sustantivo L2: hueso roto", "full": "Did the X-ray show that she has a fracture in her arm?"}, {"audio": "audio/quiz_c_q19.mp3", "before": "What happens when you gently", "after": "the brake pedal?", "ans": ["depress"], "hint": "Verbo L4: presionar hacia abajo", "full": "What happens when you gently depress the brake pedal?"}, {"audio": "audio/quiz_c_q24.mp3", "before": "What is the", "after": "of that small mountain town above sea level?", "ans": ["altitude"], "hint": "Sustantivo L1: altura sobre el nivel del mar", "full": "What is the altitude of that small mountain town above sea level?"}, {"audio": "audio/quiz_b_q9.mp3", "before": "Where do those two highways", "after": "?", "ans": ["converge"], "hint": "Verbo L3: unirse / encontrarse", "full": "Where do those two highways converge?"}, {"audio": "audio/quiz_b_q16.mp3", "before": "Did the doctor tell Joel to", "after": "deeply during the exam?", "ans": ["inhale"], "hint": "Verbo L1: respirar hacia adentro", "full": "Did the doctor tell Joel to inhale deeply during the exam?"}, {"audio": "audio/quiz_b_q21.mp3", "before": "Why is the pilot checking the", "after": "before takeoff?", "ans": ["barometer"], "hint": "Instrumento L1 que mide presión del aire", "full": "Why is the pilot checking the barometer before takeoff?"}, {"audio": "audio/quiz_b_q24.mp3", "before": "Are we", "after": "coffee in the office?", "ans": ["running short of"], "hint": "3 palabras (L3): quedándonos sin", "full": "Are we running short of coffee in the office?"}]};
+
+        // --- GAMIFICATION & MISTAKE BANK STATE ---
+        let gameState = JSON.parse(localStorage.getItem('b23_gamification') || '{"xp":0,"streak":0,"bestStreak":0}');
+        let mistakeBank = JSON.parse(localStorage.getItem('b23_mistake_bank') || '[]');
+        let toastTimeout = null;
+
+        function getRankFromXP(xp) {
+            if (xp >= 1000) return 'ALC Master';
+            if (xp >= 650) return 'Captain';
+            if (xp >= 400) return 'Lieutenant';
+            if (xp >= 220) return 'Sergeant';
+            if (xp >= 100) return 'Corporal';
+            return 'Cadet';
+        }
+
+        function saveGameState() {
+            localStorage.setItem('b23_gamification', JSON.stringify(gameState));
+            updateGamificationUI();
+        }
+
+        function awardXP(amount, reason = '') {
+            gameState.xp += amount;
+            gameState.streak += 1;
+            if (gameState.streak > gameState.bestStreak) gameState.bestStreak = gameState.streak;
+            saveGameState();
+            const streakBonus = gameState.streak >= 3 ? ` • 🔥 Racha x${gameState.streak}` : '';
+            showXPToast(`+${amount} XP${streakBonus}`);
+        }
+
+        function resetStreak() {
+            gameState.streak = 0;
+            saveGameState();
+        }
+
+        function showXPToast(msg) {
+            const el = document.getElementById('xp-toast');
+            const txt = document.getElementById('xp-toast-text');
+            if (!el || !txt) return;
+            txt.innerText = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.add('hidden'), 1900);
+        }
+
+        function recordMistake(item) {
+            if (!mistakeBank.some(m => m.key === item.key)) {
+                mistakeBank.push(item);
+                localStorage.setItem('b23_mistake_bank', JSON.stringify(mistakeBank));
+                updateGamificationUI();
+            }
+        }
+
+        function removeMistake(key) {
+            mistakeBank = mistakeBank.filter(m => m.key !== key);
+            localStorage.setItem('b23_mistake_bank', JSON.stringify(mistakeBank));
+            updateGamificationUI();
+        }
+
+        function updateGamificationUI() {
+            const rank = getRankFromXP(gameState.xp);
+            const setTxt = (id, val) => { const e = document.getElementById(id); if (e) e.innerText = val; };
+            setTxt('hdr-xp-val', gameState.xp);
+            setTxt('hdr-streak-val', gameState.streak);
+            setTxt('hdr-rank-badge', rank);
+            setTxt('hdr-rescue-count', mistakeBank.length);
+            setTxt('dash-rescue-count', mistakeBank.length);
+            setTxt('dash-rank-label', rank);
+            setTxt('dash-xp-label', gameState.xp);
+            setTxt('dash-best-streak', gameState.bestStreak);
+            const desc = document.getElementById('dash-rescue-desc');
+            if (desc) {
+                desc.innerHTML = mistakeBank.length === 0
+                    ? '<b>¡Impecable!</b> No tienes errores pendientes en tu banco. Sigue practicando Quizzes, EE y Mini-Tests.'
+                    : `Tienes <b>${mistakeBank.length} pregunta(s) fallada(s)</b> listas para rescatar. Respóndelas bien para limpiar tu banco y ganar +25 XP por rescate.`;
+            }
+        }
+
+        // --- RESCUE MODAL ENGINE ---
+        let rescueCurrentIdx = 0;
+        let rescueFeedbackState = null;
+
+        function openRescueModal() {
+            document.getElementById('modal-rescue').classList.remove('hidden');
+            rescueCurrentIdx = 0;
+            rescueFeedbackState = null;
+            renderRescueQuestion();
+        }
+
+        function closeRescueModal() {
+            document.getElementById('modal-rescue').classList.add('hidden');
+        }
+
+        function renderRescueQuestion() {
+            const body = document.getElementById('rescue-modal-body');
+            if (!body) return;
+            if (mistakeBank.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-8 space-y-3">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h4 class="text-xl font-black text-slate-900">¡Banco de Errores en Cero!</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">No tienes preguntas falladas pendientes. Cada vez que cometas un error en los Quizzes A/B/C, Evaluation Exercises o Mini-Tests aparecerá automáticamente aquí.</p>
+                        <button onclick="closeRescueModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl">Volver a Estudiar</button>
+                    </div>`;
+                return;
+            }
+            if (rescueCurrentIdx >= mistakeBank.length) rescueCurrentIdx = 0;
+            const item = mistakeBank[rescueCurrentIdx];
+
+            body.innerHTML = `
+                <div class="flex justify-between items-center text-xs font-bold text-slate-500">
+                    <span class="bg-rose-100 text-rose-800 px-2.5 py-1 rounded-md">${item.source}</span>
+                    <span>Pendientes en banco: <b class="text-rose-600">${mistakeBank.length}</b></span>
+                </div>
+                ${item.image ? `<div class="text-center"><img src="${item.image}" class="max-h-52 mx-auto rounded-xl border border-slate-200"></div>` : ''}
+                ${item.audio ? `<button onclick="new Audio('${item.audio}').play()" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-volume-high"></i> Escuchar Audio</button>` : ''}
+                <div class="text-sm font-bold text-slate-900 leading-relaxed">${item.prompt}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    ${item.choices.map((c, cIdx) => {
+                        let cls = "bg-slate-50 border-slate-200 text-slate-700 hover:bg-blue-50 hover:border-blue-300";
+                        if (rescueFeedbackState !== null) {
+                            if (cIdx === item.correct) cls = "bg-emerald-500 border-emerald-500 text-white font-bold";
+                            else if (cIdx === rescueFeedbackState) cls = "bg-rose-500 border-rose-500 text-white font-bold";
+                            else cls = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                        }
+                        return `<button onclick="answerRescueChoice(${cIdx})" class="text-left p-3 rounded-xl border ${cls} flex items-center gap-2 transition-all">
+                            <span class="w-5 h-5 rounded-md bg-black/10 font-bold flex items-center justify-center text-[10px] shrink-0">${String.fromCharCode(65 + cIdx)}</span>
+                            <span>${c}</span>
+                        </button>`;
+                    }).join('')}
+                </div>
+                ${rescueFeedbackState !== null ? `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                        <div class="${rescueFeedbackState === item.correct ? 'text-emerald-700 font-black' : 'text-rose-700 font-black'}">
+                            ${rescueFeedbackState === item.correct ? '✓ ¡Rescatada! Eliminada del banco (+25 XP)' : '✗ Sigue practicando — se mantiene en el banco para volver a intentarla.'}
+                        </div>
+                        <div class="text-slate-600">${item.exp}</div>
+                        <div class="pt-1 flex justify-end">
+                            <button onclick="nextRescueQuestion()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-lg">Siguiente &rarr;</button>
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function answerRescueChoice(cIdx) {
+            if (rescueFeedbackState !== null) return;
+            const item = mistakeBank[rescueCurrentIdx];
+            rescueFeedbackState = cIdx;
+            if (cIdx === item.correct) {
+                awardXP(25, 'Rescate completado');
+            } else {
+                resetStreak();
+            }
+            renderRescueQuestion();
+        }
+
+        function nextRescueQuestion() {
+            const item = mistakeBank[rescueCurrentIdx];
+            if (item && rescueFeedbackState === item.correct) {
+                removeMistake(item.key);
+            } else {
+                rescueCurrentIdx = (rescueCurrentIdx + 1) % Math.max(1, mistakeBank.length);
+            }
+            rescueFeedbackState = null;
+            renderRescueQuestion();
+        }
+
+        // --- TAB 6: HW & EE ENGINE ---
+        let currentHweeMode = 'hw';
+        let currentHweeLesson = '1';
+        let hwUserInputs = {};
+        let hwChecked = {};
+        let eeUserAnswers = {};
+
+        function setHweeMode(mode) {
+            currentHweeMode = mode;
+            const btnHw = document.getElementById('btn-hwee-mode-hw');
+            const btnEe = document.getElementById('btn-hwee-mode-ee');
+            if (btnHw && btnEe) {
+                btnHw.className = mode === 'hw'
+                    ? "px-4 py-2 rounded-xl text-xs font-black bg-amber-500 text-slate-950 shadow-sm transition-all flex items-center gap-1.5"
+                    : "px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center gap-1.5";
+                btnEe.className = mode === 'ee'
+                    ? "px-4 py-2 rounded-xl text-xs font-black bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5"
+                    : "px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center gap-1.5";
+            }
+            renderHweeContent();
+        }
+
+        function selectHweeLesson(lesson) {
+            currentHweeLesson = lesson;
+            ['1', '2', '3', '4'].forEach(l => {
+                const b = document.getElementById(`btn-hwee-l${l}`);
+                if (b) {
+                    b.className = (l === lesson)
+                        ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition-all"
+                        : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+                }
+            });
+            renderHweeContent();
+        }
+
+        function normalizeAns(s) {
+            return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function fillHwFromBank(word) {
+            const data = hwOfficialData[currentHweeLesson];
+            const keyPrefix = `hw_${currentHweeLesson}_`;
+            // Find first empty or non-correct input
+            for (let i = 0; i < data.items.length; i++) {
+                const k = keyPrefix + i;
+                if (hwChecked[k] !== true && !hwUserInputs[k]) {
+                    hwUserInputs[k] = word;
+                    renderHweeContent();
+                    return;
+                }
+            }
+        }
+
+        function checkHwItem(idx) {
+            const data = hwOfficialData[currentHweeLesson];
+            const item = data.items[idx];
+            const k = `hw_${currentHweeLesson}_${idx}`;
+            const inp = document.getElementById(`inp-${k}`);
+            const val = inp ? inp.value : (hwUserInputs[k] || '');
+            hwUserInputs[k] = val;
+            const norm = normalizeAns(val);
+            const isOk = item.ans.some(a => normalizeAns(a) === norm);
+            const wasOk = hwChecked[k] === true;
+            hwChecked[k] = isOk;
+            if (isOk && !wasOk) awardXP(15, 'HW Correcto');
+            else if (!isOk) resetStreak();
+            renderHweeContent();
+        }
+
+        function revealHwHint(idx) {
+            const data = hwOfficialData[currentHweeLesson];
+            const item = data.items[idx];
+            const hintEl = document.getElementById(`hint-hw-${currentHweeLesson}-${idx}`);
+            if (hintEl) {
+                hintEl.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Pista: ${item.hint}`;
+                hintEl.classList.remove('hidden');
+            }
+        }
+
+        function selectEEChoice(qIdx, cIdx) {
+            const key = `ee_${currentHweeLesson}_${qIdx}`;
+            const already = (eeUserAnswers[key] !== undefined);
+            eeUserAnswers[key] = cIdx;
+            const ee = eeOfficialData[currentHweeLesson];
+            const q = ee.questions[qIdx];
+            if (!already) {
+                if (cIdx === q.correct) {
+                    awardXP(15, 'EE Correcto');
+                } else {
+                    resetStreak();
+                    recordMistake({
+                        key: key,
+                        source: `${ee.title} #${qIdx + 1}`,
+                        prompt: q.q,
+                        choices: q.choices,
+                        correct: q.correct,
+                        exp: q.exp
+                    });
+                }
+            }
+            renderHweeContent();
+        }
+
+        function renderHweeContent() {
+            const box = document.getElementById('hwee-content-container');
+            if (!box) return;
+
+            if (currentHweeMode === 'hw') {
+                const hw = hwOfficialData[currentHweeLesson];
+                const solved = hw.items.filter((_, i) => hwChecked[`hw_${currentHweeLesson}_${i}`] === true).length;
+                box.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">${hw.title}</h3>
+                            <p class="text-xs text-slate-500">${hw.desc}</p>
+                        </div>
+                        <span class="bg-amber-100 text-amber-900 font-black text-xs px-3 py-1.5 rounded-lg border border-amber-200">Completadas: ${solved} / ${hw.items.length}</span>
+                    </div>
+
+                    <!-- Word Bank -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <i class="fa-solid fa-layer-group text-amber-600"></i> Banco de Palabras Oficial (haz clic en una palabra para insertarla o escríbela)
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${hw.wordBank.map(w => {
+                                const usedCorrect = hw.items.some((it, i) => hwChecked[`hw_${currentHweeLesson}_${i}`] === true && it.ans.map(normalizeAns).includes(normalizeAns(w)));
+                                return `<button onclick="fillHwFromBank('${w.replace(/'/g, "\'")}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${usedCorrect ? 'bg-emerald-100 border-emerald-300 text-emerald-800 line-through opacity-70' : 'bg-white border-slate-300 text-slate-800 hover:bg-amber-50 hover:border-amber-400'}">${w}</button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        ${hw.items.map((it, idx) => {
+                            const k = `hw_${currentHweeLesson}_${idx}`;
+                            const val = hwUserInputs[k] || '';
+                            const status = hwChecked[k];
+                            const borderCls = status === true ? 'border-emerald-300 bg-emerald-50/30' : (status === false ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200 bg-white');
+                            return `
+                                <div class="p-4 rounded-xl border ${borderCls} space-y-2.5">
+                                    <div class="text-sm font-semibold text-slate-800">
+                                        <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 text-xs font-bold inline-flex items-center justify-center mr-1.5">${idx + 1}</span>
+                                        ${it.s.replace('_______', '<span class="text-blue-600 font-black underline decoration-dashed">_______</span>')}
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <input id="inp-${k}" type="text" value="${val.replace(/"/g, '&quot;')}"
+                                            oninput="hwUserInputs['${k}']=this.value"
+                                            onkeydown="if(event.key==='Enter') checkHwItem(${idx})"
+                                            placeholder="Escribe la palabra..."
+                                            class="flex-grow min-w-[180px] max-w-xs px-3 py-2 text-xs sm:text-sm font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <button onclick="checkHwItem(${idx})" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3.5 py-2 rounded-lg transition-all">Comprobar</button>
+                                        <button onclick="revealHwHint(${idx})" class="bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-800 font-bold text-xs px-3 py-2 rounded-lg transition-all">Pista</button>
+                                    </div>
+                                    <div id="hint-hw-${currentHweeLesson}-${idx}" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2"></div>
+                                    ${status !== undefined ? `
+                                        <div class="text-xs p-2.5 rounded-lg bg-white border border-slate-200">
+                                            <b class="${status ? 'text-emerald-700' : 'text-rose-700'}">${status ? '✓ ¡Exacto! (+15 XP)' : `✗ Respuesta correcta: "${it.ans[0]}"`}</b>
+                                            <span class="text-slate-600 ml-1">${it.exp}</span>
+                                        </div>
+                                    ` : ''}
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+            } else {
+                const ee = eeOfficialData[currentHweeLesson];
+                let correctCnt = 0, ansCnt = 0;
+                ee.questions.forEach((q, i) => {
+                    const a = eeUserAnswers[`ee_${currentHweeLesson}_${i}`];
+                    if (a !== undefined) { ansCnt++; if (a === q.correct) correctCnt++; }
+                });
+                box.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">${ee.title}</h3>
+                            <p class="text-xs text-slate-500">${ee.desc}</p>
+                        </div>
+                        <span class="bg-indigo-100 text-indigo-800 font-black text-xs px-3 py-1.5 rounded-lg border border-indigo-200">Aciertos: ${correctCnt} / ${ansCnt} (${ee.questions.length} total)</span>
+                    </div>
+                    <div class="space-y-4">
+                        ${ee.questions.map((q, idx) => {
+                            const k = `ee_${currentHweeLesson}_${idx}`;
+                            const u = eeUserAnswers[k];
+                            const answered = (u !== undefined);
+                            return `
+                                <div class="p-4 sm:p-5 rounded-2xl border ${answered ? (u === q.correct ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200 bg-white'} space-y-3">
+                                    <div class="text-sm font-bold text-slate-900">
+                                        <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 text-xs font-bold inline-flex items-center justify-center mr-1.5">${idx + 1}</span>
+                                        ${q.q}
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                        ${q.choices.map((ch, cIdx) => {
+                                            let cls = "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100";
+                                            if (answered) {
+                                                if (cIdx === q.correct) cls = "bg-emerald-500 border-emerald-500 text-white font-bold";
+                                                else if (cIdx === u) cls = "bg-rose-500 border-rose-500 text-white font-bold";
+                                                else cls = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                                            }
+                                            return `<button onclick="selectEEChoice(${idx}, ${cIdx})" class="text-left p-3 rounded-xl border ${cls} flex items-center gap-2 transition-all">
+                                                <span class="w-5 h-5 rounded-md bg-black/10 font-bold flex items-center justify-center text-[10px] shrink-0">${String.fromCharCode(65 + cIdx)}</span>
+                                                <span>${ch}</span>
+                                            </button>`;
+                                        }).join('')}
+                                    </div>
+                                    ${answered ? `<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600"><b class="${u === q.correct ? 'text-emerald-700' : 'text-rose-700'}">${u === q.correct ? '✓ ¡Correcto! (+15 XP)' : '✗ Guardada en tu Banco de Rescate.'}</b> ${q.exp}</div>` : ''}
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+            }
+        }
+
+        // --- TAB 7: LABORATORIO ACTIVO ENGINE ---
+        let currentLabTool = 'map';
+        let mapAnswers = {};
+        let seqUserOrder = {}; // idx -> array of chosen sentence ids
+        let seqChecked = {};
+        let transInputs = {};
+        let transChecked = {};
+        let dictInputs = {};
+        let dictChecked = {};
+
+        function setLabTool(tool) {
+            currentLabTool = tool;
+            ['map', 'sequence', 'transform', 'dictation'].forEach(t => {
+                const b = document.getElementById(`btn-lab-${t}`);
+                if (b) {
+                    b.className = (t === tool)
+                        ? "p-3 rounded-xl text-xs font-black bg-purple-600 text-white shadow-sm transition-all flex items-center justify-center gap-2"
+                        : "p-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center justify-center gap-2";
+                }
+            });
+            renderLabContent();
+        }
+
+        function answerMapChallenge(idx, cIdx) {
+            const already = (mapAnswers[idx] !== undefined);
+            mapAnswers[idx] = cIdx;
+            const q = activeLabData.mapChallenges[idx];
+            if (!already) {
+                if (cIdx === q.correct) awardXP(15, 'Mapa');
+                else resetStreak();
+            }
+            renderLabContent();
+        }
+
+        function toggleSeqSentence(sIdx, sentId) {
+            if (!seqUserOrder[sIdx]) seqUserOrder[sIdx] = [];
+            const arr = seqUserOrder[sIdx];
+            const pos = arr.indexOf(sentId);
+            if (pos >= 0) arr.splice(pos, 1);
+            else arr.push(sentId);
+            delete seqChecked[sIdx];
+            renderLabContent();
+        }
+
+        function checkSeqChallenge(sIdx) {
+            const ch = activeLabData.sequenceChallenges[sIdx];
+            const arr = seqUserOrder[sIdx] || [];
+            const isOk = arr.length === ch.order.length && arr.every((v, i) => v === ch.order[i]);
+            const wasOk = seqChecked[sIdx] === true;
+            seqChecked[sIdx] = isOk;
+            if (isOk && !wasOk) awardXP(20, 'Secuencia Perfecta');
+            else if (!isOk) resetStreak();
+            renderLabContent();
+        }
+
+        function resetSeqChallenge(sIdx) {
+            seqUserOrder[sIdx] = [];
+            delete seqChecked[sIdx];
+            renderLabContent();
+        }
+
+        function checkTransformItem(idx) {
+            const item = activeLabData.transformChallenges[idx];
+            const inp = document.getElementById(`inp-trans-${idx}`);
+            const val = inp ? inp.value : (transInputs[idx] || '');
+            transInputs[idx] = val;
+            const isOk = item.ans.some(a => normalizeAns(a) === normalizeAns(val));
+            const wasOk = transChecked[idx] === true;
+            transChecked[idx] = isOk;
+            if (isOk && !wasOk) awardXP(20, 'Producción Gramatical');
+            else if (!isOk) resetStreak();
+            renderLabContent();
+        }
+
+        function checkDictationItem(idx) {
+            const item = activeLabData.dictationChallenges[idx];
+            const inp = document.getElementById(`inp-dict-${idx}`);
+            const val = inp ? inp.value : (dictInputs[idx] || '');
+            dictInputs[idx] = val;
+            const isOk = item.ans.some(a => normalizeAns(a) === normalizeAns(val));
+            const wasOk = dictChecked[idx] === true;
+            dictChecked[idx] = isOk;
+            if (isOk && !wasOk) awardXP(20, 'Dictado Correcto');
+            else if (!isOk) resetStreak();
+            renderLabContent();
+        }
+
+        function playDictationAudio(audioPath, rate = 1.0) {
+            if (currentPlayingAudio) { currentPlayingAudio.pause(); currentPlayingAudio = null; }
+            const a = new Audio(audioPath);
+            a.playbackRate = rate;
+            currentPlayingAudio = a;
+            a.play();
+        }
+
+        function renderLabContent() {
+            const box = document.getElementById('lab-content-container');
+            if (!box) return;
+
+            if (currentLabTool === 'map') {
+                const qs = activeLabData.mapChallenges;
+                const ok = qs.filter((q, i) => mapAnswers[i] === q.correct).length;
+                box.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">🗺️ Reto Interactivo del Mapa Oficial (Item 50 + Lección 3)</h3>
+                            <p class="text-xs text-slate-500">Usa la brújula (N/S/E/W) y las calles del mapa oficial para responder las 10 preguntas de navegación.</p>
+                        </div>
+                        <span class="bg-purple-100 text-purple-800 font-black text-xs px-3 py-1.5 rounded-lg">Aciertos: ${ok} / ${qs.length}</span>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <div class="lg:col-span-5 lg:sticky lg:top-32 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-center space-y-2">
+                            <img src="city_map.png" alt="Mapa Oficial Book 23" class="w-full rounded-xl shadow-xs border border-slate-200">
+                            <div class="text-[11px] font-bold text-slate-500">Mapa Oficial ALC Book 23 (Quizzes A, B y C)</div>
+                        </div>
+                        <div class="lg:col-span-7 space-y-3">
+                            ${qs.map((q, idx) => {
+                                const u = mapAnswers[idx];
+                                const answered = (u !== undefined);
+                                return `
+                                    <div class="p-4 rounded-xl border ${answered ? (u === q.correct ? 'border-emerald-300 bg-emerald-50/20' : 'border-rose-300 bg-rose-50/20') : 'border-slate-200 bg-white'} space-y-2.5">
+                                        <div class="text-xs sm:text-sm font-bold text-slate-900"><span class="bg-slate-900 text-white text-[10px] px-2 py-0.5 rounded mr-1.5">#${idx + 1}</span>${q.q}</div>
+                                        <div class="grid grid-cols-2 gap-2 text-xs">
+                                            ${q.choices.map((ch, cIdx) => {
+                                                let cls = "bg-slate-50 border-slate-200 text-slate-700 hover:bg-purple-50 hover:border-purple-300";
+                                                if (answered) {
+                                                    if (cIdx === q.correct) cls = "bg-emerald-500 border-emerald-500 text-white font-bold";
+                                                    else if (cIdx === u) cls = "bg-rose-500 border-rose-500 text-white font-bold";
+                                                    else cls = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                                                }
+                                                return `<button onclick="answerMapChallenge(${idx}, ${cIdx})" class="text-left p-2.5 rounded-lg border ${cls} font-medium transition-all">${String.fromCharCode(65 + cIdx)}. ${ch}</button>`;
+                                            }).join('')}
+                                        </div>
+                                        ${answered ? `<div class="text-xs text-slate-600 bg-white p-2 rounded-lg border border-slate-200">${q.exp}</div>` : ''}
+                                    </div>`;
+                            }).join('')}
+                        </div>
+                    </div>`;
+            } else if (currentLabTool === 'sequence') {
+                const chs = activeLabData.sequenceChallenges;
+                box.innerHTML = `
+                    <div class="pb-4 border-b border-slate-100">
+                        <h3 class="text-lg font-black text-slate-900">🔀 Ordenador de Secuencias (Entrenador Item 49)</h3>
+                        <p class="text-xs text-slate-500">Haz clic en las oraciones en el orden cronológico correcto (del paso 1 al paso 4) fijándote en los conectores (<i>First, Next, After, Then, Finally</i>).</p>
+                    </div>
+                    <div class="space-y-5">
+                        ${chs.map((ch, sIdx) => {
+                            const chosen = seqUserOrder[sIdx] || [];
+                            const status = seqChecked[sIdx];
+                            return `
+                                <div class="p-5 rounded-2xl border ${status === true ? 'border-emerald-300 bg-emerald-50/20' : (status === false ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-slate-50/50')} space-y-3">
+                                    <div class="flex flex-wrap justify-between items-center gap-2">
+                                        <h4 class="text-sm font-black text-slate-900">${ch.title}</h4>
+                                        <span class="text-xs font-mono font-bold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-md">Tu orden: ${chosen.length ? chosen.join(' → ') : '—'}</span>
+                                    </div>
+                                    <div class="space-y-2">
+                                        ${ch.sentences.map(sent => {
+                                            const pos = chosen.indexOf(sent.id);
+                                            const selected = pos >= 0;
+                                            return `<button onclick="toggleSeqSentence(${sIdx}, ${sent.id})" class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm flex items-center gap-3 transition-all ${selected ? 'bg-purple-600 border-purple-600 text-white font-bold shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:border-purple-300'}">
+                                                <span class="w-7 h-7 rounded-lg ${selected ? 'bg-white text-purple-700' : 'bg-slate-100 text-slate-600'} font-black text-xs flex items-center justify-center shrink-0">${selected ? '#' + (pos + 1) : sent.id}</span>
+                                                <span>${sent.text}</span>
+                                            </button>`;
+                                        }).join('')}
+                                    </div>
+                                    <div class="flex items-center gap-2 pt-1">
+                                        <button onclick="checkSeqChallenge(${sIdx})" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2 rounded-lg">Verificar Orden</button>
+                                        <button onclick="resetSeqChallenge(${sIdx})" class="bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 font-bold text-xs px-3 py-2 rounded-lg">Limpiar</button>
+                                    </div>
+                                    ${status !== undefined ? `<div class="p-3 rounded-xl bg-white border border-slate-200 text-xs"><b class="${status ? 'text-emerald-700' : 'text-rose-700'}">${status ? '✓ ¡Secuencia Perfecta! (+20 XP)' : `✗ Orden correcto: ${ch.order.join(', ')}.`}</b> <span class="text-slate-600">${ch.exp}</span></div>` : ''}
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+            } else if (currentLabTool === 'transform') {
+                const items = activeLabData.transformChallenges;
+                const ok = items.filter((_, i) => transChecked[i] === true).length;
+                box.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">✍️ Producción Gramatical (Sin Opción Múltiple)</h3>
+                            <p class="text-xs text-slate-500">Escribe la forma exacta que exige el examen (Reported Speech, -ward/-ern, participios, should/should have y -ance/-ence). Presiona Enter para comprobar.</p>
+                        </div>
+                        <span class="bg-purple-100 text-purple-800 font-black text-xs px-3 py-1.5 rounded-lg">Dominadas: ${ok} / ${items.length}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${items.map((it, idx) => {
+                            const val = transInputs[idx] || '';
+                            const status = transChecked[idx];
+                            return `
+                                <div class="p-4 rounded-xl border ${status === true ? 'border-emerald-300 bg-emerald-50/30' : (status === false ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200 bg-white')} space-y-2.5">
+                                    <span class="text-[10px] font-black uppercase bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${it.tag}</span>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${it.prompt}</div>
+                                    <div class="flex items-center gap-2">
+                                        <input id="inp-trans-${idx}" type="text" value="${val.replace(/"/g, '&quot;')}"
+                                            oninput="transInputs[${idx}]=this.value"
+                                            onkeydown="if(event.key==='Enter') checkTransformItem(${idx})"
+                                            placeholder="Escribe aquí..."
+                                            class="flex-grow px-3 py-2 text-xs sm:text-sm font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                        <button onclick="checkTransformItem(${idx})" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-3.5 py-2 rounded-lg shrink-0">OK</button>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 italic"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>${it.hint}</div>
+                                    ${status !== undefined ? `<div class="text-xs p-2 rounded-lg bg-white border border-slate-200"><b class="${status ? 'text-emerald-700' : 'text-rose-700'}">${status ? '✓ ¡Exacto! (+20 XP)' : `✗ Correcta: "${it.ans[0]}"`}</b> <span class="text-slate-600">${it.exp}</span></div>` : ''}
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+            } else if (currentLabTool === 'dictation') {
+                const items = activeLabData.dictationChallenges;
+                const ok = items.filter((_, i) => dictChecked[i] === true).length;
+                box.innerHTML = `
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">🎧 Dictado Express (Listening Activo + Ortografía)</h3>
+                            <p class="text-xs text-slate-500">Escucha el audio real en inglés (normal o lento 0.8x) y escribe la palabra clave del Book 23 que falta en la frase.</p>
+                        </div>
+                        <span class="bg-purple-100 text-purple-800 font-black text-xs px-3 py-1.5 rounded-lg">Aciertos: ${ok} / ${items.length}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${items.map((it, idx) => {
+                            const val = dictInputs[idx] || '';
+                            const status = dictChecked[idx];
+                            return `
+                                <div class="p-4 rounded-xl border ${status === true ? 'border-emerald-300 bg-emerald-50/30' : (status === false ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200 bg-white')} space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-black text-slate-500">Audio #${idx + 1}</span>
+                                        <div class="flex items-center gap-1.5">
+                                            <button onclick="playDictationAudio('${it.audio}', 1.0)" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i class="fa-solid fa-play"></i> 1.0x</button>
+                                            <button onclick="playDictationAudio('${it.audio}', 0.8)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg">0.8x Lento</button>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
+                                        "${it.before} <span class="text-purple-600 font-black underline decoration-dashed">_______</span> ${it.after}"
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <input id="inp-dict-${idx}" type="text" value="${val.replace(/"/g, '&quot;')}"
+                                            oninput="dictInputs[${idx}]=this.value"
+                                            onkeydown="if(event.key==='Enter') checkDictationItem(${idx})"
+                                            placeholder="Palabra escuchada..."
+                                            class="flex-grow px-3 py-2 text-xs sm:text-sm font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <button onclick="checkDictationItem(${idx})" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3.5 py-2 rounded-lg shrink-0">OK</button>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 italic">${it.hint}</div>
+                                    ${status !== undefined ? `<div class="text-xs p-2 rounded-lg bg-white border border-slate-200"><b class="${status ? 'text-emerald-700' : 'text-rose-700'}">${status ? '✓ ¡Oído afinado! (+20 XP)' : `✗ Era: "${it.ans[0]}"`}</b> <span class="text-slate-500 italic block mt-0.5">"${it.full}"</span></div>` : ''}
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+            }
+        }
+
+        // Initialize Power Modules on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateGamificationUI();
+            renderHweeContent();
+            renderLabContent();
+        });
     </script>
 </body>
 </html>
