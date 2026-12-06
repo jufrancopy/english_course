@@ -1812,15 +1812,20 @@
                 return isEnglish && !isRobotic;
             });
 
-            // Priority 1: High quality natural / neural / premium voices (Samantha, Daniel, Google US English, Ava, Karen, etc.)
-            preferredSpeechVoice = enVoices.find(v => {
+            // Strictly prioritize American English (en-US) voices — avoid British (Daniel) / Australian (Karen)
+            const usVoices = enVoices.filter(v => {
+                const lang = (v.lang || '').toLowerCase().replace('_', '-');
+                return lang === 'en-us';
+            });
+            const pool = usVoices.length > 0 ? usVoices : enVoices;
+
+            // Priority 1: High quality natural US English voices (Google US English, Samantha, Ava, Allison, Alex)
+            preferredSpeechVoice = pool.find(v => {
                 const n = v.name.toLowerCase();
-                return n.includes('natural') || n.includes('samantha') || n.includes('google us english') || n.includes('karen') || n.includes('daniel') || n.includes('ava') || n.includes('allison') || n.includes('premium');
+                return n.includes('google us english') || n.includes('natural') || n.includes('samantha') || n.includes('ava') || n.includes('allison') || n.includes('alex') || n.includes('premium');
             })
-            // Priority 2: Standard US English
-            || enVoices.find(v => v.lang === 'en-US' || v.lang === 'en_US')
-            // Priority 3: Any clear English voice
-            || enVoices[0]
+            // Priority 2: Any US English voice
+            || pool[0]
             || null;
         }
 
@@ -1876,8 +1881,8 @@
                 window.speechSynthesis.cancel();
             }
 
-            // Strategy 1: Real Native Neural Voice (Google HD Audio Stream)
-            const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(cleaned)}`;
+            // Strategy 1: Real Native American English Voice (Google US English HD Stream)
+            const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&client=tw-ob&q=${encodeURIComponent(cleaned)}`;
             const audio = new Audio(audioUrl);
             currentPlayingAudio = audio;
 
