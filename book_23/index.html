@@ -547,6 +547,9 @@
                     <button onclick="toggleExamPracticeMode()" id="btn-toggle-exam-mode" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1.5 transition-all">
                         <i class="fa-solid fa-lightbulb text-amber-500"></i> Modo: <span id="label-exam-mode">Práctica</span>
                     </button>
+                    <button id="btn-toggle-guide-en" onclick="toggleAllEnglishGuides()" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3.5 py-1.5 rounded-lg border border-indigo-200 flex items-center gap-1.5 transition-all active:scale-95" title="Mostrar u ocultar el texto en inglés de los audios (1-25)">
+                        <i class="fa-solid fa-file-lines"></i> <span id="label-guide-en">Mostrar Guía EN</span>
+                    </button>
                     <button id="btn-toggle-answers" onclick="toggleRevealAllAnswers()" class="text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-1.5 rounded-lg shadow-sm transition-all flex items-center gap-1.5 active:scale-95">
                         <i class="fa-solid fa-eye"></i> <span id="toggle-answers-btn-text">Ver Respuestas</span>
                     </button>
@@ -898,6 +901,8 @@
         let currentQuizKey = 'quiz_c';
         let isPracticeMode = true; // true = instant feedback, false = exam
         let isRevealingAllAnswers = false;
+        let showAllEnglishGuides = false;
+        let revealedGuides = {}; // { qIdx: true }
         let quizAnswers = {}; // { qIdx: choiceIdx }
         let examTimeLeft = 3000; // 50 mins
         let examTimerInterval = null;
@@ -1497,6 +1502,7 @@
         function startSpecificQuiz(quizKey) {
             currentQuizKey = quizKey;
             quizAnswers = {};
+            revealedGuides = {};
             isRevealingAllAnswers = false;
 
             // Update simulator header buttons
@@ -1549,6 +1555,27 @@
             renderQuizQuestions();
         }
 
+        function toggleAllEnglishGuides() {
+            showAllEnglishGuides = !showAllEnglishGuides;
+            const btn = document.getElementById('btn-toggle-guide-en');
+            const lbl = document.getElementById('label-guide-en');
+            if (btn && lbl) {
+                if (showAllEnglishGuides) {
+                    btn.className = "text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-1.5 rounded-lg border border-indigo-600 shadow-sm flex items-center gap-1.5 transition-all active:scale-95";
+                    lbl.innerText = 'Ocultar Guía EN';
+                } else {
+                    btn.className = "text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3.5 py-1.5 rounded-lg border border-indigo-200 flex items-center gap-1.5 transition-all active:scale-95";
+                    lbl.innerText = 'Mostrar Guía EN';
+                }
+            }
+            renderQuizQuestions();
+        }
+
+        function toggleQuestionGuide(qIdx) {
+            revealedGuides[qIdx] = !revealedGuides[qIdx];
+            renderQuizQuestions();
+        }
+
         function startExamTimer() {
             clearInterval(examTimerInterval);
             examTimeLeft = 3000;
@@ -1593,11 +1620,31 @@
                                 </span>
                             </div>
                             ${q.audio ? `
-                                <button onclick="playQuizQuestionAudio(${idx})" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-volume-high text-blue-600"></i> Escuchar Audio
-                                </button>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button onclick="playQuizQuestionAudio(${idx}, 1.0)" class="bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+                                        <i class="fa-solid fa-volume-high text-blue-600"></i> Escuchar Audio
+                                    </button>
+                                    <button onclick="playQuizQuestionAudio(${idx}, 0.8)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition-colors" title="Escuchar más lento (0.8x)">
+                                        0.8x
+                                    </button>
+                                    ${q.transcript ? `
+                                        <button onclick="toggleQuestionGuide(${idx})" class="${(showAllEnglishGuides || revealedGuides[idx]) ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200'} border text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+                                            <i class="fa-solid ${(showAllEnglishGuides || revealedGuides[idx]) ? 'fa-eye-slash' : 'fa-file-lines'}"></i> ${(showAllEnglishGuides || revealedGuides[idx]) ? 'Ocultar Guía' : 'Guía EN'}
+                                        </button>
+                                    ` : ''}
+                                </div>
                             ` : ''}
                         </div>
+
+                        ${(q.transcript && (showAllEnglishGuides || revealedGuides[idx])) ? `
+                            <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs sm:text-sm text-indigo-950 animate-fadeIn flex items-start gap-2.5">
+                                <i class="fa-solid fa-headphones text-indigo-600 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="text-[10px] font-black uppercase tracking-wider text-indigo-600 block mb-0.5">Guía de Audio (English Transcript)</span>
+                                    <span class="font-semibold italic">"${q.transcript}"</span>
+                                </div>
+                            </div>
+                        ` : ''}
 
                         ${q.image ? `
                             <div class="p-2 border border-slate-200 rounded-xl bg-slate-50 max-w-md mx-auto text-center shadow-xs">
@@ -1915,7 +1962,7 @@
             });
         }
 
-        function playQuizQuestionAudio(idx) {
+        function playQuizQuestionAudio(idx, rate = 1.0) {
             const quiz = book23Quizzes[currentQuizKey];
             const q = quiz.questions[idx];
             if (!q) return;
@@ -1928,13 +1975,14 @@
             const audioFile = q.audio;
             if (audioFile) {
                 const audio = new Audio(audioFile);
+                audio.playbackRate = rate;
                 currentPlayingAudio = audio;
                 audio.play().catch(err => {
                     console.warn('Audio play fallback to Web Speech:', err);
-                    speakText(q.transcript);
+                    speakText(q.transcript, rate);
                 });
             } else {
-                speakText(q.transcript);
+                speakText(q.transcript, rate);
             }
         }
 
