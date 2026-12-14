@@ -121,8 +121,11 @@
                 <button onclick="openRescueModal()" id="btn-hdr-rescue" class="bg-rose-600/90 hover:bg-rose-500 text-white font-bold text-[11px] sm:text-xs px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg flex items-center gap-1 sm:gap-1.5 shadow-md transition-all active:scale-95" title="Repasa solo las preguntas que fallaste">
                     <i class="fa-solid fa-kit-medical"></i> <span class="hidden sm:inline">Rescate</span> (<span id="hdr-rescue-count">0</span>)
                 </button>
+                <button onclick="openCarModeModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg flex items-center gap-1.5 shadow-md transition-all active:scale-95" title="Modo Auto Manos Libres (Escucha continua con respuestas)">
+                    <i class="fa-solid fa-car"></i> <span class="hidden sm:inline">Modo Auto</span>
+                </button>
                 <button onclick="openContinuousListeningModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg flex items-center gap-1.5 shadow-md shadow-blue-900/50 transition-all active:scale-95" title="Audio Continuo (1-25)">
-                    <i class="fa-solid fa-headphones"></i> <span class="hidden sm:inline">Audio (1-25)</span>
+                    <i class="fa-solid fa-headphones"></i> <span class="hidden md:inline">Audio (1-25)</span>
                 </button>
             </div>
         </div>
@@ -203,6 +206,9 @@
                         </button>
                         <button onclick="switchTab('lab'); setLabTool('wh');" class="bg-gradient-to-r from-cyan-400 to-sky-400 hover:from-cyan-300 hover:to-sky-300 text-slate-950 font-black text-sm px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center gap-2">
                             <i class="fa-solid fa-crosshairs"></i> Radar Wh- &amp; Auxiliares
+                        </button>
+                        <button onclick="openCarModeModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm px-5 py-2.5 rounded-xl shadow-lg transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-car"></i> Modo Auto (Manos Libres)
                         </button>
                         <button onclick="openCramSheetModal()" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-black text-sm px-4 py-2.5 rounded-xl transition-all flex items-center gap-2">
                             <i class="fa-solid fa-brain text-amber-300"></i> Chuleta 5-Min
@@ -985,6 +991,79 @@
                     <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><b>7. Expectativa (L4):</b> Hora ya pasó + <i>by now</i> + V3 &rarr; <b>should have</b>. Aún no llega + verbo base &rarr; <b>should / ought to</b>.</div>
                     <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><b>8. Sufijos -ance/-ence (L4):</b> Tras <i>his / a / no / a lot of</i> &rarr; sustantivo: <b>reliance, preference, tolerance, interference</b>.</div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ────────────────────────────────────────────────────────── -->
+    <!-- MODAL: MODO AUTO (MANOS LIBRES — AUDIO CORRIDO + RESPUESTAS) -->
+    <!-- ────────────────────────────────────────────────────────── -->
+    <div id="modal-car-mode" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-slate-900 text-white rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl border border-slate-700/80 space-y-5 max-h-[95vh] overflow-y-auto animate-fadeIn">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-white text-base sm:text-lg">🚗 Modo Auto — Manos Libres</h3>
+                        <p class="text-[11px] text-slate-400">Escucha de corrido: Pregunta &rarr; Pausa para pensar &rarr; Respuesta automática</p>
+                    </div>
+                </div>
+                <button onclick="closeCarModeModal()" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Playlist Selector -->
+            <div class="space-y-2">
+                <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">1. Elige tu Lista de Reproducción:</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                    <button onclick="selectCarPlaylist('wh')" id="car-pl-wh" class="p-2.5 rounded-xl font-black border bg-emerald-600 border-emerald-500 text-white transition-all">🎯 Radar Wh- (36)</button>
+                    <button onclick="selectCarPlaylist('pairs')" id="car-pl-pairs" class="p-2.5 rounded-xl font-bold border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 transition-all">🔗 Parejas Oro (24)</button>
+                    <button onclick="selectCarPlaylist('quiz_super')" id="car-pl-quiz_super" class="p-2.5 rounded-xl font-bold border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 transition-all">🔥 Súper Test (25)</button>
+                    <button onclick="selectCarPlaylist('quiz_c')" id="car-pl-quiz_c" class="p-2.5 rounded-xl font-bold border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 transition-all">📘 Quiz C (25)</button>
+                    <button onclick="selectCarPlaylist('quiz_b')" id="car-pl-quiz_b" class="p-2.5 rounded-xl font-bold border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 transition-all">📘 Quiz B (25)</button>
+                    <button onclick="selectCarPlaylist('quiz_a')" id="car-pl-quiz_a" class="p-2.5 rounded-xl font-bold border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 transition-all">📘 Quiz A (25)</button>
+                </div>
+            </div>
+
+            <!-- Now Playing Big High-Contrast Card -->
+            <div class="bg-slate-950 rounded-2xl p-5 border border-slate-800 space-y-3 text-center">
+                <div class="flex justify-between items-center text-xs">
+                    <span id="car-track-counter" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-black px-2.5 py-0.5 rounded-full">Pista 1 de 36</span>
+                    <span id="car-phase-badge" class="text-amber-300 font-bold">Listo para iniciar</span>
+                </div>
+                <div id="car-question-text" class="text-base sm:text-lg font-black text-white leading-snug min-h-[54px] flex items-center justify-center">
+                    Toca PLAY para empezar el modo corrido
+                </div>
+                <div id="car-answer-text" class="text-sm sm:text-base font-bold text-emerald-400 min-h-[28px]"></div>
+                <div id="car-spanish-text" class="text-xs text-slate-400 italic min-h-[20px]"></div>
+                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden pt-0">
+                    <div id="car-progress-bar" class="bg-gradient-to-r from-emerald-500 to-cyan-400 h-2 rounded-full transition-all duration-300" style="width: 3%"></div>
+                </div>
+            </div>
+
+            <!-- GIANT CAR-SAFE CONTROLS -->
+            <div class="flex items-center justify-center gap-5 py-1">
+                <button onclick="carPrevTrack()" class="w-14 h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xl flex items-center justify-center active:scale-95 transition-all" title="Anterior">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button onclick="toggleCarPlayPause()" id="btn-car-play" class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-3xl flex items-center justify-center shadow-xl shadow-emerald-900/50 active:scale-95 transition-all" title="Reproducir / Pausar">
+                    <i class="fa-solid fa-play ml-1"></i>
+                </button>
+                <button onclick="carNextTrack()" class="w-14 h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xl flex items-center justify-center active:scale-95 transition-all" title="Siguiente">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+
+            <!-- Hands-Free Options -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] pt-2 border-t border-slate-800">
+                <button onclick="toggleCarOption('repeatTwice')" id="car-opt-repeat" class="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-300 font-bold">🔁 Repetir 2x: OFF</button>
+                <button onclick="toggleCarOption('speakAnswer')" id="car-opt-ans" class="p-2 rounded-xl border bg-emerald-900/50 border-emerald-500/50 text-emerald-300 font-bold">✅ Respuesta EN: ON</button>
+                <button onclick="toggleCarOption('speakSpanish')" id="car-opt-es" class="p-2 rounded-xl border bg-emerald-900/50 border-emerald-500/50 text-emerald-300 font-bold">🇪🇸 Guía ES: ON</button>
+                <button onclick="cycleCarPause()" id="car-opt-pause" class="p-2 rounded-xl border bg-slate-800 border-slate-700 text-amber-300 font-bold">⏱️ Pausa: 3s</button>
             </div>
         </div>
     </div>
@@ -3574,6 +3653,248 @@
             } finally {
                 if (btn) btn.disabled = false;
                 await refreshOfflineCacheStatus();
+            }
+        }
+
+        // ══════════════════════════════════════════════════════════
+        // MODO AUTO (HANDS-FREE CONTINUOUS AUDIO LOOP + WAKE LOCK + MEDIA SESSION)
+        // ══════════════════════════════════════════════════════════
+        let carPlaylistKey = 'wh';
+        let carTracks = [];
+        let carIdx = 0;
+        let carPlaying = false;
+        let carRunToken = 0;
+        let carAudioObj = null;
+        let carWakeLock = null;
+        let carOpts = { repeatTwice: false, speakAnswer: true, speakSpanish: true, pauseSec: 3 };
+
+        function buildCarTracks(key) {
+            if (key === 'wh') {
+                return whRadarData.drills.map(d => ({
+                    audio: d.audio,
+                    qText: d.transcript,
+                    ansText: d.choices[d.correct],
+                    esText: d.translation || ''
+                }));
+            }
+            if (key === 'pairs') {
+                return goldenPairsData.map(p => ({
+                    audio: null,
+                    qText: p.en,
+                    ansText: p.match,
+                    esText: p.es
+                }));
+            }
+            const qObj = book23Quizzes[key];
+            if (!qObj) return [];
+            return qObj.questions.filter(q => q.type === 'listening').map(q => ({
+                audio: q.audio,
+                qText: (q.transcript || q.prompt).replace(/[👩👨❓]/g, '').trim(),
+                ansText: q.choices[q.correct],
+                esText: q.translation || ''
+            }));
+        }
+
+        function openCarModeModal() {
+            document.getElementById('modal-car-mode').classList.remove('hidden');
+            if (carTracks.length === 0) selectCarPlaylist('wh', false);
+            updateCarUI();
+        }
+
+        function closeCarModeModal() {
+            stopCarPlayback();
+            document.getElementById('modal-car-mode').classList.add('hidden');
+        }
+
+        function selectCarPlaylist(key, autoPlay = true) {
+            const wasPlaying = carPlaying;
+            stopCarPlayback();
+            carPlaylistKey = key;
+            carTracks = buildCarTracks(key);
+            carIdx = 0;
+            ['wh', 'pairs', 'quiz_super', 'quiz_c', 'quiz_b', 'quiz_a'].forEach(k => {
+                const b = document.getElementById(`car-pl-${k}`);
+                if (b) {
+                    b.className = (k === key)
+                        ? "p-2.5 rounded-xl font-black border bg-emerald-600 border-emerald-500 text-white transition-all"
+                        : "p-2.5 rounded-xl font-bold border bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700 transition-all";
+                }
+            });
+            updateCarUI();
+            if (autoPlay && wasPlaying) startCarPlayback();
+        }
+
+        function toggleCarOption(opt) {
+            carOpts[opt] = !carOpts[opt];
+            const mapId = { repeatTwice: 'car-opt-repeat', speakAnswer: 'car-opt-ans', speakSpanish: 'car-opt-es' };
+            const labels = {
+                repeatTwice: `🔁 Repetir 2x: ${carOpts.repeatTwice ? 'ON' : 'OFF'}`,
+                speakAnswer: `✅ Respuesta EN: ${carOpts.speakAnswer ? 'ON' : 'OFF'}`,
+                speakSpanish: `🇪🇸 Guía ES: ${carOpts.speakSpanish ? 'ON' : 'OFF'}`
+            };
+            const el = document.getElementById(mapId[opt]);
+            if (el) {
+                el.innerText = labels[opt];
+                el.className = carOpts[opt]
+                    ? "p-2 rounded-xl border bg-emerald-900/50 border-emerald-500/50 text-emerald-300 font-bold"
+                    : "p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-400 font-bold";
+            }
+        }
+
+        function cycleCarPause() {
+            const seq = [2, 3, 5];
+            carOpts.pauseSec = seq[(seq.indexOf(carOpts.pauseSec) + 1) % seq.length];
+            const el = document.getElementById('car-opt-pause');
+            if (el) el.innerText = `⏱️ Pausa: ${carOpts.pauseSec}s`;
+        }
+
+        function updateCarUI(phase = null, showAns = false) {
+            const total = carTracks.length || 1;
+            const tr = carTracks[carIdx];
+            const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.innerText = v; };
+            setTxt('car-track-counter', `Pista ${carIdx + 1} de ${total}`);
+            if (phase) setTxt('car-phase-badge', phase);
+            if (tr) {
+                setTxt('car-question-text', `"${tr.qText}"`);
+                setTxt('car-answer-text', showAns ? `✅ ${tr.ansText}` : '🎧 Escucha y piensa tu respuesta...');
+                setTxt('car-spanish-text', showAns && tr.esText ? `🇪🇸 ${tr.esText}` : '');
+            }
+            const bar = document.getElementById('car-progress-bar');
+            if (bar) bar.style.width = `${Math.round(((carIdx + 1) / total) * 100)}%`;
+            const btn = document.getElementById('btn-car-play');
+            if (btn) btn.innerHTML = carPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play ml-1"></i>';
+        }
+
+        function carSleep(ms, token) {
+            return new Promise(resolve => setTimeout(() => resolve(token === carRunToken), ms));
+        }
+
+        function carPlayAudioFile(url, token) {
+            return new Promise(resolve => {
+                if (token !== carRunToken) return resolve(false);
+                if (carAudioObj) { carAudioObj.pause(); carAudioObj = null; }
+                const a = new Audio(url);
+                carAudioObj = a;
+                a.onended = () => resolve(token === carRunToken);
+                a.onerror = () => resolve(false);
+                a.play().catch(() => resolve(false));
+            });
+        }
+
+        function carSpeakPromise(text, lang, token) {
+            return new Promise(resolve => {
+                if (token !== carRunToken || !text || !('speechSynthesis' in window)) return resolve(false);
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(cleanTextForSpeech(text));
+                u.lang = lang;
+                u.rate = lang.startsWith('en') ? 0.96 : 1.05;
+                if (lang.startsWith('en') && preferredSpeechVoice) {
+                    u.voice = preferredSpeechVoice;
+                } else if (lang.startsWith('es')) {
+                    const voices = window.speechSynthesis.getVoices();
+                    const esV = voices.find(v => (v.lang || '').toLowerCase().startsWith('es'));
+                    if (esV) u.voice = esV;
+                }
+                u.onend = () => resolve(token === carRunToken);
+                u.onerror = () => resolve(token === carRunToken);
+                window.speechSynthesis.speak(u);
+            });
+        }
+
+        async function requestCarWakeLock() {
+            try {
+                if ('wakeLock' in navigator) carWakeLock = await navigator.wakeLock.request('screen');
+            } catch (e) {}
+            if ('mediaSession' in navigator) {
+                try {
+                    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Book 23 ALC — Modo Auto', artist: 'Listening Hands-Free' });
+                    navigator.mediaSession.setActionHandler('play', () => startCarPlayback());
+                    navigator.mediaSession.setActionHandler('pause', () => stopCarPlayback());
+                    navigator.mediaSession.setActionHandler('nexttrack', () => carNextTrack());
+                    navigator.mediaSession.setActionHandler('previoustrack', () => carPrevTrack());
+                } catch (e) {}
+            }
+        }
+
+        function releaseCarWakeLock() {
+            if (carWakeLock) { try { carWakeLock.release(); } catch (e) {} carWakeLock = null; }
+        }
+
+        function stopCarPlayback() {
+            carRunToken++;
+            carPlaying = false;
+            if (carAudioObj) { carAudioObj.pause(); carAudioObj = null; }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            releaseCarWakeLock();
+            updateCarUI('Pausado');
+        }
+
+        function toggleCarPlayPause() {
+            if (carPlaying) stopCarPlayback();
+            else startCarPlayback();
+        }
+
+        function carNextTrack() {
+            if (!carTracks.length) return;
+            carIdx = (carIdx + 1) % carTracks.length;
+            if (carPlaying) startCarPlayback();
+            else updateCarUI('Listo');
+        }
+
+        function carPrevTrack() {
+            if (!carTracks.length) return;
+            carIdx = (carIdx - 1 + carTracks.length) % carTracks.length;
+            if (carPlaying) startCarPlayback();
+            else updateCarUI('Listo');
+        }
+
+        async function startCarPlayback() {
+            if (carTracks.length === 0) selectCarPlaylist(carPlaylistKey, false);
+            carRunToken++;
+            const myToken = carRunToken;
+            carPlaying = true;
+            requestCarWakeLock();
+
+            while (carPlaying && myToken === carRunToken) {
+                const tr = carTracks[carIdx];
+                if (!tr) break;
+
+                // 1. Play Question (1x or 2x)
+                updateCarUI('🔊 Escuchando pregunta...', false);
+                const loops = carOpts.repeatTwice ? 2 : 1;
+                for (let r = 0; r < loops; r++) {
+                    if (myToken !== carRunToken) return;
+                    if (tr.audio) {
+                        const ok = await carPlayAudioFile(tr.audio, myToken);
+                        if (!ok && myToken === carRunToken) await carSpeakPromise(tr.qText, 'en-US', myToken);
+                    } else {
+                        await carSpeakPromise(tr.qText, 'en-US', myToken);
+                    }
+                    if (r === 0 && loops === 2) {
+                        if (!(await carSleep(900, myToken))) return;
+                    }
+                }
+
+                // 2. Thinking Pause
+                updateCarUI(`⏱️ Piensa tu respuesta (${carOpts.pauseSec}s)...`, false);
+                if (!(await carSleep(carOpts.pauseSec * 1000, myToken))) return;
+
+                // 3. Speak Correct Answer in English
+                updateCarUI('✅ Respuesta Correcta', true);
+                if (carOpts.speakAnswer) {
+                    await carSpeakPromise(tr.ansText, 'en-US', myToken);
+                    if (!(await carSleep(500, myToken))) return;
+                }
+
+                // 4. Optional short Spanish reinforcement
+                if (carOpts.speakSpanish && tr.esText) {
+                    updateCarUI('🇪🇸 Significado en Español', true);
+                    await carSpeakPromise(tr.esText, 'es-ES', myToken);
+                }
+
+                // 5. Brief gap & Auto-advance
+                if (!(await carSleep(1100, myToken))) return;
+                carIdx = (carIdx + 1) % carTracks.length;
             }
         }
 
