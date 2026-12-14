@@ -1,0 +1,11 @@
+{
+  "name": "ALC Book 23 Mastery Hub",
+  "short_name": "Book 23 ALC",
+  "description": "Guía interactiva offline de ALC Book 23: 156 vocabulario, 13 gramática, HW & EE, Laboratorio Activo y 4 Simuladores con 100 audios en inglés americano.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "orientation": "portrait-primary"
+}

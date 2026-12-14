@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALC Book 23 - Interactive Study Hub</title>
+    <!-- PWA & Offline Mode -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Book 23 ALC">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Icons -->
@@ -278,6 +284,38 @@
                     <button onclick="switchTab('lab')" class="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-2">
                         <i class="fa-solid fa-bolt"></i> Ir al Laboratorio
                     </button>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Modo Sin Conexión (PWA Offline) -->
+            <div id="offline-card" class="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 text-white border border-slate-800 rounded-2xl p-5 shadow-md space-y-3">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="offline-status-badge" class="bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">📶 Online</span>
+                            <span id="offline-cache-badge" class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Verificando caché...</span>
+                        </div>
+                        <h3 class="text-base font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-down text-cyan-400"></i> Modo Sin Conexión (Estudia sin Internet)
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Descarga en tu navegador los <b>100 audios MP3</b>, el <b>mapa oficial</b> y toda la app (~6 MB) para estudiar en el bus, en la base o en <b>Modo Avión</b>. En el celular puedes tocar <i>"Agregar a pantalla de inicio"</i> para abrirla como app.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                        <button id="btn-download-offline" onclick="downloadOfflinePack()" class="flex-1 sm:flex-none bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> <span>Descargar Todo Offline</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="offline-progress-wrap" class="hidden space-y-1.5">
+                    <div class="flex justify-between text-[11px] font-bold text-cyan-300">
+                        <span id="offline-progress-label">Descargando recursos...</span>
+                        <span id="offline-progress-pct">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                        <div id="offline-progress-bar" class="bg-gradient-to-r from-cyan-400 to-emerald-400 h-2 rounded-full transition-all duration-200" style="width: 0%"></div>
+                    </div>
                 </div>
             </div>
 
@@ -1991,6 +2029,12 @@
                 window.speechSynthesis.cancel();
             }
 
+            // If offline, jump straight to local US English speechSynthesis with zero delay
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                fallbackLocalSpeech(cleaned, customRate);
+                return;
+            }
+
             // Strategy 1: Real Native American English Voice (Google US English HD Stream)
             const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&client=tw-ob&q=${encodeURIComponent(cleaned)}`;
             const audio = new Audio(audioUrl);
@@ -2830,11 +2874,130 @@
             }
         }
 
-        // Initialize Power Modules on Load
+        // ══════════════════════════════════════════════════════════
+        // OFFLINE MODE ENGINE (PWA SERVICE WORKER + 100 MP3 CACHE)
+        // ══════════════════════════════════════════════════════════
+        const OFFLINE_CACHE_NAME = 'alc-book23-offline-v1';
+
+        function getAllOfflineAssets() {
+            const urls = ['./', './index.html', './city_map.png', './manifest.json'];
+            Object.values(book23Quizzes).forEach(qObj => {
+                qObj.questions.forEach(q => {
+                    if (q.audio) urls.push('./' + q.audio);
+                });
+            });
+            return [...new Set(urls)];
+        }
+
+        function updateNetworkStatusBadge() {
+            const badge = document.getElementById('offline-status-badge');
+            if (!badge) return;
+            if (navigator.onLine) {
+                badge.className = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full";
+                badge.innerText = '📶 Conectado';
+            } else {
+                badge.className = "bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full";
+                badge.innerText = '✈️ Sin Conexión (Modo Offline Activo)';
+            }
+        }
+
+        async function refreshOfflineCacheStatus() {
+            const cacheBadge = document.getElementById('offline-cache-badge');
+            const btn = document.getElementById('btn-download-offline');
+            if (!('caches' in window)) {
+                if (cacheBadge) cacheBadge.innerText = 'Caché no soportada en este navegador';
+                return;
+            }
+            try {
+                const cache = await caches.open(OFFLINE_CACHE_NAME);
+                const keys = await cache.keys();
+                const mp3Count = keys.filter(k => k.url.endsWith('.mp3')).length;
+                if (mp3Count >= 100) {
+                    if (cacheBadge) {
+                        cacheBadge.className = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-extrabold px-2 py-0.5 rounded-full";
+                        cacheBadge.innerText = `✅ 100% Listo Sin Conexión (${mp3Count} audios guardados)`;
+                    }
+                    if (btn) {
+                        btn.className = "flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-1.5";
+                        btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Actualizado Offline</span>';
+                    }
+                } else if (mp3Count > 0) {
+                    if (cacheBadge) cacheBadge.innerText = `Parcial: ${mp3Count} / 100 audios en caché`;
+                } else {
+                    if (cacheBadge) cacheBadge.innerText = 'Aún no descargado para modo avión';
+                }
+            } catch (e) {
+                if (cacheBadge) cacheBadge.innerText = 'Disponible en HTTPS / GitHub Pages';
+            }
+        }
+
+        async function downloadOfflinePack() {
+            if (!('caches' in window)) {
+                alert('Tu navegador no soporta almacenamiento offline. Abre la página desde Chrome o Safari en HTTPS (GitHub Pages).');
+                return;
+            }
+            if (!navigator.onLine) {
+                alert('Necesitas conexión a internet solo la primera vez para descargar los 100 audios.');
+                return;
+            }
+            const btn = document.getElementById('btn-download-offline');
+            const wrap = document.getElementById('offline-progress-wrap');
+            const bar = document.getElementById('offline-progress-bar');
+            const lbl = document.getElementById('offline-progress-label');
+            const pctEl = document.getElementById('offline-progress-pct');
+
+            const assets = getAllOfflineAssets();
+            const total = assets.length;
+            let done = 0;
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Descargando...</span>';
+            }
+            if (wrap) wrap.classList.remove('hidden');
+
+            try {
+                const cache = await caches.open(OFFLINE_CACHE_NAME);
+                const batchSize = 6;
+                for (let i = 0; i < assets.length; i += batchSize) {
+                    const batch = assets.slice(i, i + batchSize);
+                    await Promise.all(batch.map(async (url) => {
+                        try {
+                            const res = await fetch(url, { cache: 'reload' });
+                            if (res && res.ok) await cache.put(url, res);
+                        } catch (err) {
+                            console.warn('Offline cache skip:', url, err);
+                        } finally {
+                            done++;
+                            const pct = Math.round((done / total) * 100);
+                            if (bar) bar.style.width = `${pct}%`;
+                            if (pctEl) pctEl.innerText = `${pct}%`;
+                            if (lbl) lbl.innerText = `Guardando archivos sin conexión (${done} / ${total})...`;
+                        }
+                    }));
+                }
+                showXPToast('✅ ¡100 audios + app listos sin conexión!');
+            } finally {
+                if (btn) btn.disabled = false;
+                await refreshOfflineCacheStatus();
+            }
+        }
+
+        // Initialize Power Modules & Offline Service Worker on Load
         window.addEventListener('DOMContentLoaded', () => {
             updateGamificationUI();
             renderHweeContent();
             renderLabContent();
+            updateNetworkStatusBadge();
+            window.addEventListener('online', updateNetworkStatusBadge);
+            window.addEventListener('offline', updateNetworkStatusBadge);
+            if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+                navigator.serviceWorker.register('./sw.js').then(() => {
+                    refreshOfflineCacheStatus();
+                }).catch(err => console.warn('SW register:', err));
+            } else {
+                refreshOfflineCacheStatus();
+            }
         });
     </script>
 </body>

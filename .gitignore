@@ -2,6 +2,7 @@
 *.pdf
 *.docx
 *.json
+!manifest.json
 *.py
 *.swift
 __pycache__/
